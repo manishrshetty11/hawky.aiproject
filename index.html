@@ -40,7 +40,6 @@ input,select,textarea { width:100%; min-width:0; }
 textarea { min-height:190px; resize:vertical; }
 :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .wrap { width:min(1120px,calc(100% - 44px)); margin-inline:auto; }
-.skip:focus { width:auto; height:auto; margin:0; padding:8px; clip-path:none; background:var(--card); z-index:2; }
 header { border-bottom:1px solid var(--line); }
 header .wrap,footer .wrap,.top { display:flex; align-items:center; justify-content:space-between; gap:8px 14px; flex-wrap:wrap; }
 header .wrap { min-height:62px; }
@@ -152,7 +151,6 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
 </style>
 </head>
 <body>
-<a class="sr skip" href="#main">Skip to content</a>
 <header><div class="wrap"><a class="brand" href="#case"><span aria-hidden="true">b</span>Breltz Bags</a><nav aria-label="Page links"><a href="#data">Data request</a><button type="button" id="theme" aria-pressed="false">Dark mode</button></nav></div></header>
 <main class="wrap" id="main">
 <section class="hero" id="case" aria-labelledby="case-title">
@@ -167,8 +165,8 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     <p class="note"><strong>Sent back before delivery</strong>17–18% of cash-on-delivery orders · ~6% of website orders from COD alone</p>
     <details><summary>Show evidence</summary>
       <ul class="evidence-points">
-        <li><strong>Two different counts.</strong> The ~30% dashboard figure mixes returns after delivery with parcels sent back before delivery. Use delivered orders for the first rate and shipped orders for the second.</li>
-        <li><strong>Where ~6% comes from.</strong> ~35% of website orders use cash on delivery. Applying the reported 17–18% COD rate gives ~6% of website orders from COD alone. Check that the rate applies to the website before using it. Prepaid failures are outside this estimate.</li>
+        <li><strong>Track these separately.</strong> The ~30% dashboard figure mixes returns after delivery with parcels sent back before delivery. Use delivered orders for the first rate and shipped orders for the second.</li>
+        <li><strong>Where ~6% comes from.</strong> About 35% of website orders use cash on delivery. If 17–18% of those are sent back, that’s about 6% of all website orders. Check it against delivery records. This estimate covers cash on delivery only.</li>
         <li><strong>Why Amazon may differ.</strong> Amazon shows the bag on a person and has customer photos and ~2,400 Commuter reviews. The website has a PDF guide. Compare the same bag and sales period, and check who buys on each channel.</li>
       </ul>
     </details>
@@ -197,9 +195,9 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     </details></article>
     <article class="card"><h3>Ad sales leave out refunds</h3><details><summary>Show evidence</summary>
       <ul class="evidence-points">
-        <li><strong>What Growth sees.</strong> Growth scales ads on purchase-day ROAS. Ops sees the returns that follow.</li>
+        <li><strong>What Growth sees.</strong> Growth decides which ads to scale using sales from the day shoppers buy. Ops sees what comes back later.</li>
         <li><strong>Where to start.</strong> About 40% of Shopify orders have a usable source. Start with creator codes, show the share you can link, and keep unknown orders visible.</li>
-        <li><strong>Who does what.</strong> Product checks claims before launch. Growth, Ops and Finance review <strong>net contribution per order</strong> on Mondays.</li>
+        <li><strong>Who does what.</strong> Product checks the ad against the bag specs before launch. On Mondays, Growth, Ops and Finance review what’s left per order after refunds and costs.</li>
       </ul>
     </details></article>
   </div>
@@ -230,7 +228,7 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     </div>
     <details><summary>Show evidence</summary>
       <ul class="evidence-points">
-        <li><strong>One spec for both listings.</strong> Have Product check the website and Myntra against the same spec. Raise a Myntra catalogue ticket.</li>
+        <li><strong>Update both listings.</strong> Check the website and ask Myntra to update its listing with the current bag’s size, photos and sleeve.</li>
         <li><strong>Show the bag in use.</strong> Show unfiltered studio and indoor daylight photos. Add a verified photo of the bag on a person.</li>
         <li><strong>Check the laptop model.</strong> Confirm its width, depth and thickness before publishing a fit claim. The screen size alone can’t confirm fit.</li>
       </ul>
@@ -268,10 +266,10 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     <p class="sr" id="growth-status" role="status"></p>
     <details><summary>Show evidence</summary>
       <ul class="evidence-points">
-        <li><strong>Read the example as a demo.</strong> Riya’s reported ROAS was ~5×. The campaign figures here are illustrative. The real school-bag WhatsApp broadcast was almost free. The sample models a paid test. Compare only on consistent spend, attribution and timing.</li>
+        <li><strong>How to read this.</strong> Riya’s ad reported about ₹5 in sales per ₹1 spent. The WhatsApp broadcast was nearly free. The table uses sample figures to show how rankings can change after refunds.</li>
         <li><strong>Sales after refunds.</strong> Subtract refunds from booked sales, then divide by ad spend. Use sales value when calculating the share refunded. Give linked orders their full time to return. Creator codes show checkout use, and unknown sources stay visible.</li>
         <li><strong>Contribution after costs.</strong> From kept sales, subtract product and delivery costs net of recovered stock, return handling, pickups, and ad spend. The demo uses ₹160 per pickup within Farhan’s ₹140–180 range. To account for reverse costs in sales per rupee, subtract them from sales before dividing by spend.</li>
-        <li><strong>Meta comes later.</strong> If eligible, send expected contribution alongside the purchase value, using a return allowance by product, colour and payment type. Keep purchase events on time. <a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/value-optimization-for-profit/overview">Meta’s profit optimisation guide</a>.</li>
+        <li><strong>What I’d do in Meta later.</strong> Once we can estimate return costs reliably, check whether Breltz can send expected profit with each purchase. <a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/value-optimization-for-profit/overview">Meta’s profit optimisation guide</a>.</li>
       </ul>
     </details>
   </div>
@@ -284,21 +282,21 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     <div><b>Send us six weeks of website orders.</b><p>We’ll show which bags come back, where deliveries fail, and what we’d fix first.</p></div>
     <button class="cta" type="button" id="copy-data">Copy data request</button>
     <p class="result" id="copy-status" role="status"></p><textarea id="copy-fallback" aria-label="Data request to copy" readonly hidden></textarea>
-    <details><summary>Show evidence and data fields</summary>
+    <details><summary>What to send and how we’ll use it</summary>
       <div id="data-fields">
-        <p>Send six recent weeks of website orders whose return windows have closed, including bags customers kept. Confirm the return window. Share securely and omit names, contact details and addresses.</p>
+        <p>Send six recent weeks of website orders past their return deadline, including orders customers kept. Tell us how long they have to return a bag. Share the files securely and leave out names, addresses and contact details.</p>
         <ul class="evidence-points">
           <li><b>Shopify</b> · Order and item IDs, SKU, category, version, colour, quantity, payment, order date, amounts paid and refunded, creator codes and ad tags. Include a masked buyer ID or first/repeat flag if available.</li>
           <li><b>Unicommerce and warehouse sheet</b> · Order and item IDs or SKU, shipment ID, shipping and delivery dates and status. Add return ID, status, dates, quantity, reason, grade and batch if tracked. Use Shiprocket for gaps.</li>
-          <li><b>Freshdesk and Product</b> · De-identified fit, packing and colour notes with order IDs where available, current specs, creative versions and listings.</li>
+          <li><b>Freshdesk and Product</b> · A few fit, packing and colour notes without customer details. Include order IDs where available, the current bag specs, and copies of the ads and listings.</li>
         </ul>
       </div>
       
       <ul class="evidence-points">
         <li><strong>Fix the known issues.</strong> Correct the ad claim and check the Myntra listing.</li>
-        <li><strong>Join the files.</strong> Start with every Shopify item. Match delivery and support by order ID and returns by order ID plus item ID. Count completed quantities once. Check match rates, quantities and refunds, and keep unmatched items and reasons visible.</li>
-        <li><strong>Find where returns are concentrated.</strong> Go from channel to category, model/version and colour. Compare creator code, batch and buyer type where there’s enough data.</li>
-        <li><strong>Bring back one change to try.</strong> Show verified reasons with counts and rates and explain what you’ll measure. Ask for marketplace reports, ad spend and costs as needed.</li>
+        <li><strong>Match the files.</strong> Start with all Shopify order items. Use the order ID to link delivery and support records. Use the item ID to identify the returned bag. If the returns sheet only has a product code, use it when it points to just one item in the order. Count each returned bag once and flag anything we can’t match.</li>
+        <li><strong>Find what comes back most.</strong> Show how many bags came back and what share of delivered bags that represents. Start by bag type, model and colour, then check creator codes, batches and new versus repeat buyers where there’s enough data.</li>
+        <li><strong>Bring one change to the next call.</strong> Show which reasons account for the most returns and pick the first fix to try. For a channel comparison, ask for Amazon and Myntra reports from the same weeks. To judge ads after refunds, ask for campaign spend and product, shipping and return costs.</li>
       </ul>
     </details>
   </div>
@@ -306,15 +304,15 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
   <details id="readout"><summary>How we’ll tell if it helped</summary>
       <ul class="evidence-points">
         <li><strong>Start with the Commuter.</strong> The website brings in ~55% of revenue. The Commuter makes up ~30% of website revenue. First look for fewer fit and colour returns while sales hold.</li>
-        <li><strong>Set the next target from the data.</strong> Margin fell from ~22% to ~9%. The goals are website returns below 12% and margin of 18% or more. Amazon’s 13–14% comes from a different mix of shoppers and products. A website return rate of 18% is an illustrative checkpoint to discuss after sizing the problem.</li>
-        <li><strong>Measure what changes.</strong> Track completed returns per delivered bag and keep an order-level view. Watch contribution per order, specific reasons, fit tickets per 100 deliveries, orders kept after nudges, and ad-source coverage (~40% reported, 85% illustrative goal). Watch conversion, revenue and customer satisfaction too.</li>
+        <li><strong>Set a first target together.</strong> Margin fell from about 22% to 9%. Breltz wants website returns under 12% and margin back to at least 18%. Start by seeing how much of the gap we can address on the website. Amazon’s lower rate is a clue, and its shoppers and product mix may differ.</li>
+        <li><strong>Watch returns, sales and costs.</strong> Count bags returned per 100 delivered and how many the warehouse handles each week. Track what’s left per order after costs. Watch conversion, revenue and customer satisfaction while testing changes.</li>
         <li><strong>Test the guide.</strong> Correct the claim for everyone. Randomly show the fit and colour block to half of eligible visitors and keep each visitor in the same group. After the same return window, compare bought, returned and kept per 100 visitors.</li>
-        <li><strong>Test messages separately.</strong> Hold back some eligible orders from nudges. Compare results for fit questions and cash-on-delivery confirmation separately.</li>
+        <li><strong>Test messages on their own.</strong> Split eligible orders at random. For fit help, see how many buyers keep the bag. For cash-on-delivery confirmation, see how many parcels reach the buyer.</li>
       </ul>
     </details>
 </section>
 </main>
-<footer><div class="wrap"><span>Fictional client. Figures from the discovery call. Ad numbers and sample orders are illustrative.</span><span>Manish R Shetty</span></div></footer>
+<footer><div class="wrap"><span>Manish R Shetty</span></div></footer>
 <script>
 const get = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[role="tab"]')];

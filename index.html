@@ -85,6 +85,17 @@ summary { min-height:42px; padding-top:9px; color:var(--accent); font-size:13px;
 summary:hover { text-decoration:underline; }
 details p,details li { margin:6px 0 9px; max-width:83ch; color:var(--muted); font-size:13px; }
 .causes details { margin-top:0; border:0; }
+.evidence-points { margin:0 0 9px; padding-inline-start:18px; }
+.evidence-points li { margin:0 0 8px; }
+.evidence-points li:last-child { margin-bottom:0; }
+.evidence-points li::marker { color:var(--accent); }
+.evidence-points strong { color:var(--ink); }
+.source-time {
+  display:inline-block;
+  color:var(--muted);
+  font-size:11px;
+  white-space:nowrap;
+}
 .prototype { overflow:hidden; }
 .tabs { display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--line); }
 .tabs button { min-height:51px; border:0; border-radius:0; background:var(--page); color:var(--muted); padding:5px; font-weight:700; }
@@ -168,8 +179,11 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     </ul>
     <p class="note"><strong>Sent back before delivery</strong>17–18% of cash-on-delivery orders · ~6% of website orders from COD alone</p>
     <details><summary>Show evidence</summary>
-      <p><b>02:07–02:56</b> · The ~30% dashboard rate mixes returns after delivery with failed deliveries (RTO). Cash on delivery is ~35% of website orders. Multiplying that by the 17–18% estimate gives ~6% from COD alone, assuming that rate applies to the website. Prepaid failures are excluded. Use shipped orders for the RTO rate and delivered orders for customer returns. Check the bases before reconciling the dashboard.</p>
-      <p><b>13:11–13:33</b> · Amazon shows the bag on a person, has customer photos and ~2,400 Commuter reviews. The website uses a PDF guide. Compare the same bag and time period, and account for who shops on each channel.</p>
+      <ul class="evidence-points">
+        <li><strong>Two different counts.</strong> The ~30% dashboard figure mixes returns after delivery with parcels sent back before delivery. Use delivered orders for the first rate and shipped orders for the second. <span class="source-time">02:07–02:56</span></li>
+        <li><strong>Where ~6% comes from.</strong> ~35% of website orders use cash on delivery. Applying the reported 17–18% COD rate gives ~6% of website orders from COD alone. Check that the rate applies to the website before using it. Prepaid failures are outside this estimate. <span class="source-time">02:32</span></li>
+        <li><strong>Why Amazon may differ.</strong> Amazon shows the bag on a person and has customer photos and ~2,400 Commuter reviews. The website has a PDF guide. Compare the same bag and sales period, and check who buys on each channel. <span class="source-time">13:11–13:33</span></li>
+      </ul>
     </details>
   </article>
 </section>
@@ -180,16 +194,26 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
   <h2 id="approach-title">What we heard</h2>
   <div class="causes">
     <article class="card"><h3>Fit and colour are unclear</h3><details><summary>Show evidence</summary>
-      <p><b>09:53–10:50, 11:06–11:33, 12:41–13:04</b> · The carousel says 16 inches. The V2 spec is 15.6. The 16-inch MacBook Farhan tried strained the zip. Riya’s video makes the bag look roomy. Confirm the laptop model shown. Support heard that Sage looks greyer and Dusty Rose browner. Growth used filtered reels. Myntra still showed an old sleeve, and the listing title may still say 30 litres.</p>
-      <p><b>04:11–04:44, 06:37–06:56, 10:22, 14:09</b> · V2 launched in February, the overlay changed in March and ad spend rose in April. Production partly moved to Ludhiana. Grade A means unused and resellable. Check batch measurements before ruling out production differences. Farhan suspects Sage and Dusty Rose have higher rates. Black leads by count.</p>
+      <ul class="evidence-points">
+        <li><strong>Laptop fit.</strong> The carousel says 16 inches. V2 is rated for 15.6. A 16-inch MacBook strained the zip. Check which laptop Riya used in the video. <span class="source-time">09:53–10:50</span></li>
+        <li><strong>Colour.</strong> Support heard that Sage looks greyer and Dusty Rose browner. Some reels used filters. Farhan suspects these colours have higher return rates. Black has the most returns by count. <span class="source-time">11:06–11:33, 14:09</span></li>
+        <li><strong>Myntra listing.</strong> It still showed the old sleeve. Check whether it also says 30 litres. <span class="source-time">12:41–13:04</span></li>
+        <li><strong>Production and timing.</strong> V2 launched in February, the ad copy changed in March, and spending rose in April. Some production moved to Ludhiana. Grade A bags are unused and resellable. Check sleeve measurements by batch. <span class="source-time">04:11–04:44, 06:37–06:56, 10:22</span></li>
+      </ul>
     </details></article>
     <article class="card"><h3>Return reasons are too broad</h3><details><summary>Show evidence</summary>
-      <p><b>05:14–06:04, 13:33, 15:57</b> · Fit and colour come up in Freshdesk, often without order IDs. The WhatsApp question after returns got few replies. Ask before pickup is booked.</p>
-      <p><b>11:50–12:24</b> · Some sale shoppers buy two colours and return one. Measure this separately. Conversion rose ~18% around the launch of free prepaid returns at Diwali. Compare sale and regular weeks before changing the policy.</p>
+      <ul class="evidence-points">
+        <li><strong>Ask before pickup.</strong> Fit and colour come up in Freshdesk, often without an order ID. The WhatsApp question after a return got few replies. Capture the reason when the buyer starts a return. <span class="source-time">05:14–06:04, 13:33, 15:57</span></li>
+        <li><strong>Check sale orders.</strong> Some shoppers buy two colours and keep one. Count those orders separately and compare sale weeks with regular weeks. <span class="source-time">11:50–12:24</span></li>
+        <li><strong>Keep an eye on conversion.</strong> Conversion rose ~18% around the launch of free prepaid returns at Diwali. Check the sales impact before changing the policy. <span class="source-time">12:05–12:24</span></li>
+      </ul>
     </details></article>
     <article class="card"><h3>Ad sales leave out refunds</h3><details><summary>Show evidence</summary>
-      <p><b>04:11–04:34, 08:48–09:43, 14:44, 16:25</b> · Growth scales on purchase-day ROAS. Ops handles returns. About 40% of Shopify orders have a usable source. Start with creator codes, show the share linked and keep unknown orders visible.</p>
-      <p>Product checks claims before Growth launches them. Growth, Ops and Finance review <b>net contribution per order</b> on Mondays.</p>
+      <ul class="evidence-points">
+        <li><strong>What Growth sees.</strong> Growth scales ads on purchase-day ROAS. Ops sees the returns that follow. <span class="source-time">04:11–04:34, 09:12–09:43</span></li>
+        <li><strong>Where to start.</strong> About 40% of Shopify orders have a usable source. Start with creator codes, show the share you can link, and keep unknown orders visible. <span class="source-time">08:48–09:08, 14:44</span></li>
+        <li><strong>Who does what.</strong> Product checks claims before launch. Growth, Ops and Finance review <strong>net contribution per order</strong> on Mondays. <span class="source-time">16:25</span></li>
+      </ul>
     </details></article>
   </div>
 </section>
@@ -221,7 +245,13 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
         </div>
       </article>
     </div>
-    <details><summary>Show evidence</summary><p><b>10:22–10:31, 11:06–11:20, 12:41–13:33, 16:25</b> · Product checks one spec for the website and Myntra. Raise a Myntra catalogue ticket. Replace the swatches with unfiltered studio and indoor daylight photos. Add a verified size-on-person photo. Check laptop model dimensions before publishing fit guidance, since screen diagonal alone cannot confirm fit.</p></details>
+    <details><summary>Show evidence</summary>
+      <ul class="evidence-points">
+        <li><strong>One spec for both listings.</strong> Have Product check the website and Myntra against the same spec. Raise a Myntra catalogue ticket. <span class="source-time">12:41–13:33, 16:25</span></li>
+        <li><strong>Show the bag in use.</strong> Replace the demo swatches with unfiltered studio and indoor daylight photos. Add a verified photo of the bag on a person. <span class="source-time">11:06–11:20, 13:11</span></li>
+        <li><strong>Check the laptop model.</strong> Confirm its width, depth and thickness before publishing a fit claim. The screen size alone can’t confirm fit. <span class="source-time">10:22–10:31</span></li>
+      </ul>
+    </details>
   </div>
   <div class="panel" id="return" role="tabpanel" aria-labelledby="tab-return" tabindex="0" hidden>
     <div class="pair">
@@ -254,8 +284,11 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
       </article>
     </div>
     <details id="join"><summary>Show evidence</summary>
-      <p><b>05:14–06:04, 11:50, 13:33, 15:57, 16:38</b> · Save the reason against the Shopify order and line item. In sample BR-1051, the buyer kept Black and returned Sage. Count one order with a return and one Sage bag returned. Offer an exchange when stock and policy allow. Damaged or wrong items go straight to replacement or refund.</p>
-      <p>Nudge before dispatch when a buyer asks about fit. Test confirmation separately for cash-on-delivery orders. The ₹49 fee lowered failed deliveries a little and also lowered conversion (13:33).</p>
+      <ul class="evidence-points">
+        <li><strong>Record the exact bag.</strong> Save the reason against the Shopify order and item. In sample BR-1051, the buyer keeps Black and returns Sage. Count one order with a return and one Sage bag returned. <span class="source-time">05:14–06:04, 11:50, 16:38</span></li>
+        <li><strong>Offer a practical next step.</strong> Show an exchange when stock and policy allow. For damaged or wrong items, go straight to a replacement or refund. <span class="source-time">15:57</span></li>
+        <li><strong>Follow up before dispatch.</strong> Ask for the laptop model when a buyer raises a fit question. Test COD confirmation separately. The ₹49 fee reduced failed deliveries a little and also reduced conversion. <span class="source-time">13:33</span></li>
+      </ul>
     </details>
   </div>
   <div class="panel" id="growth" role="tabpanel" aria-labelledby="tab-growth" tabindex="0" hidden>
@@ -265,10 +298,12 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     <table class="ads"><caption class="sr">Campaigns ranked by illustrative ROAS</caption><thead><tr><th scope="col">Campaign</th><th scope="col" colspan="2">ROAS</th><th scope="col" id="contribution-title" hidden>Contribution</th></tr></thead><tbody id="ad-rows"></tbody></table>
     <p class="sr" id="growth-status" role="status"></p>
     <details><summary>Show evidence</summary>
-      <p><b>04:11–04:34, 07:27, 08:48–09:43, 09:53, 14:26–14:44</b> · Riya’s reported ROAS was ~5×. The figures in this table are illustrative. The actual school-bag WhatsApp broadcast was almost free. The sample row models a paid, tagged WhatsApp test. Compare only on consistent spend, attribution and timing.</p>
-      <p><b>After-refund ROAS</b> = (booked sales − refunds) ÷ spend. Multiplying by (1 − refunded share) works only when the share uses revenue, measured on the same orders. Creator codes show checkout use. Keep unknown sources visible. Let each group’s return window close.</p>
-      <p><b>Contribution</b> = kept sales − product and delivery costs net of recovered stock − return handling − pickups − ad spend. The demo uses ₹160 per picked-up order within Farhan’s ₹140–180 range. For sales per rupee after reverse costs, subtract those costs from sales before dividing by spend.</p>
-      <p>If eligible, send expected contribution alongside Meta’s purchase value at order time, with a return allowance by product, colour and payment type. Keep purchase events on time. <a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/value-optimization-for-profit/overview">Meta profit optimisation guide</a></p>
+      <ul class="evidence-points">
+        <li><strong>Read the example as a demo.</strong> Riya’s reported ROAS was ~5×. The campaign figures here are illustrative. The real school-bag WhatsApp broadcast was almost free. The sample models a paid test. Compare only on consistent spend, attribution and timing. <span class="source-time">09:53, 14:26–14:44</span></li>
+        <li><strong>Sales after refunds.</strong> Subtract refunds from booked sales, then divide by ad spend. Use sales value when calculating the share refunded. Give linked orders their full time to return. Creator codes show checkout use, and unknown sources stay visible. <span class="source-time">04:11–04:34, 08:48–09:43</span></li>
+        <li><strong>Contribution after costs.</strong> From kept sales, subtract product and delivery costs net of recovered stock, return handling, pickups, and ad spend. The demo uses ₹160 per pickup within Farhan’s ₹140–180 range. To account for reverse costs in sales per rupee, subtract them from sales before dividing by spend. <span class="source-time">07:27</span></li>
+        <li><strong>Meta comes later.</strong> If eligible, send expected contribution alongside the purchase value, using a return allowance by product, colour and payment type. Keep purchase events on time. <a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/value-optimization-for-profit/overview">Meta’s profit optimisation guide</a>.</li>
+      </ul>
     </details>
   </div>
 </div>
@@ -283,23 +318,31 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     <details><summary>Show evidence and data fields</summary>
       <div id="data-fields">
         <p>Send six recent weeks of website orders whose return windows have closed, including bags customers kept. Confirm the return window. Share securely and omit names, contact details and addresses.</p>
-        <ul>
+        <ul class="evidence-points">
           <li><b>Shopify</b> · Order and item IDs, SKU, category, version, colour, quantity, payment, order date, amounts paid and refunded, creator codes and ad tags. Include a masked buyer ID or first/repeat flag if available.</li>
           <li><b>Unicommerce and warehouse sheet</b> · Order and item IDs or SKU, shipment ID, shipping and delivery dates and status. Add return ID, status, dates, quantity, reason, grade and batch if tracked. Use Shiprocket for gaps.</li>
           <li><b>Freshdesk and Product</b> · De-identified fit, packing and colour notes with order IDs where available, current specs, creative versions and listings.</li>
         </ul>
       </div>
-      <p><b>This week</b> · Fix the known ad claim and check Myntra. Start with every Shopify item. Join delivery and support by order ID, and returns by order ID plus item ID. Count completed quantities once. Check match rates, quantities and refunds. Keep unmatched items and reasons visible. Compare channel → category → model/version and colour, then creator code, batch and buyer type where data permits.</p>
-      <p><b>17:02</b> · At the next meeting bring verified reasons with counts and rates, the first change to try, and what to measure. Request marketplace reports and spend and costs as needed.</p>
+      
+      <ul class="evidence-points">
+        <li><strong>Fix the known issues.</strong> Correct the ad claim and check the Myntra listing.</li>
+        <li><strong>Join the files.</strong> Start with every Shopify item. Match delivery and support by order ID and returns by order ID plus item ID. Count completed quantities once. Check match rates, quantities and refunds, and keep unmatched items and reasons visible.</li>
+        <li><strong>Find where returns are concentrated.</strong> Go from channel to category, model/version and colour. Compare creator code, batch and buyer type where there’s enough data.</li>
+        <li><strong>Bring back one change to try.</strong> Show verified reasons with counts and rates and explain what you’ll measure. Ask for marketplace reports, ad spend and costs as needed. <span class="source-time">17:02</span></li>
+      </ul>
     </details>
   </div>
   <dl class="targets" aria-label="Two-quarter goals"><div><dt>Website returns</dt><dd>21–22% → &lt;12%</dd></div><div><dt>Contribution margin</dt><dd>~9% → 18%+</dd></div></dl>
   <details id="readout"><summary>How we’ll tell if it helped</summary>
-    <p><b>01:39, 15:19</b> · Margin fell from ~22% to ~9%. Below 12% website returns would beat Amazon’s 13–14%, which reflects different shoppers and products. Confirm the starting rate. First reduce fit and colour returns on the Commuter while sales hold. Agree an interim target once the problem is sized. Moving toward 18% returns is an illustrative checkpoint.</p>
-    <p><b>Measure.</b> Completed returned bags ÷ delivered bags. Keep an order view to align with the call. Watch net contribution per order, specific reasons captured, fit tickets per 100 deliveries, kept orders among nudged buyers, and ad-source coverage (~40% reported, 85% illustrative goal). Guard conversion, revenue and customer satisfaction.</p>
-    <p><b>Test.</b> Correct the ad claim for everyone. Randomly show the fit and colour block to half of eligible website visitors, with stable assignment. Give both groups the same return window and compare bought, returned and kept per 100 visitors. Hold out some eligible orders from nudges and evaluate fit and cash-on-delivery separately.</p>
-    <p>Website is ~55% of revenue and the Commuter ~30% of website revenue (01:19, 04:44).</p>
-  </details>
+      <ul class="evidence-points">
+        <li><strong>Start with the Commuter.</strong> The website brings in ~55% of revenue. The Commuter makes up ~30% of website revenue. First look for fewer fit and colour returns while sales hold. <span class="source-time">01:19, 04:44</span></li>
+        <li><strong>Set the next target from the data.</strong> Margin fell from ~22% to ~9%. The goals are website returns below 12% and margin of 18% or more. Amazon’s 13–14% comes from a different mix of shoppers and products. A website return rate of 18% is an illustrative checkpoint to discuss after sizing the problem. <span class="source-time">01:39, 15:19</span></li>
+        <li><strong>Measure what changes.</strong> Track completed returns per delivered bag and keep an order-level view. Watch contribution per order, specific reasons, fit tickets per 100 deliveries, orders kept after nudges, and ad-source coverage (~40% reported, 85% illustrative goal). Watch conversion, revenue and customer satisfaction too.</li>
+        <li><strong>Test the guide.</strong> Correct the claim for everyone. Randomly show the fit and colour block to half of eligible visitors and keep each visitor in the same group. After the same return window, compare bought, returned and kept per 100 visitors.</li>
+        <li><strong>Test messages separately.</strong> Hold back some eligible orders from nudges. Compare results for fit questions and cash-on-delivery confirmation separately.</li>
+      </ul>
+    </details>
 </section>
 </main>
 <footer><div class="wrap"><span>Fictional client. Figures from the discovery call. Ad numbers and sample orders are illustrative.</span><span>Manish R Shetty</span></div></footer>

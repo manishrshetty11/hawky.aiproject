@@ -74,7 +74,7 @@
     .request { overflow: hidden; }
     .request-row { display: grid; grid-template-columns: 155px 1fr; gap: 15px; padding: 14px 18px; }
     .request-row + .request-row { border-top: 1px solid var(--border); }
-    .request-row strong { font-size: 13px; color: var(--forest); }
+    .request-row > strong { font-size: 13px; color: var(--forest); }
     .request-row p { font-size: 14px; color: var(--muted); }
     .request-meta { background: var(--mint); padding: 14px 18px; color: var(--ink); font-size: 13px; border-top: 1px solid var(--border); }
     .actions { margin-top: 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -223,13 +223,13 @@
     <section id="data" class="block" aria-labelledby="data-title">
       <div class="section-head">
         <h2 id="data-title">What to send us</h2>
-        <p class="intro">Please send <strong>six recent weeks of website orders</strong>. Pick weeks where the return window has already closed, and include the latest delivery and refund updates.</p>
+        <p class="intro">Please send <strong>six recent weeks of website orders</strong>. Pick weeks where the <strong>return window has already closed</strong>, and include the latest delivery and refund updates.</p>
       </div>
       <div class="panel request">
-        <div class="request-row"><strong>Shopify order items</strong><p>Order and item IDs, product code, category, version if known, colour, quantity, order date, payment type, amount paid and any refund. If you have them, add discount codes, ad tags and a masked buyer ID or a first-time/repeat buyer label.</p></div>
-        <div class="request-row"><strong>Delivery and returns</strong><p>From Unicommerce and the warehouse sheet, send the order ID and item ID or product code, the shipping and delivery dates, and whether the order arrived. For returns, include the return ID, status and dates, how many came back, why, the warehouse grade and the batch if you track it. Use Shiprocket to fill in missing delivery results.</p></div>
-        <div class="request-row"><strong>Support and product files</strong><p>A few Freshdesk notes about fit, packing or colour, with order IDs if you have them. Please also send the current bag measurements, the ads we discussed, and links or screenshots for the website and Myntra.</p></div>
-        <div class="request-meta">CSV is fine. Let us know how long buyers have to return a bag, and use your usual secure way to share the files. Please leave out names, contact details and addresses.</div>
+        <div class="request-row"><strong>Shopify order items</strong><p><strong>Order and item IDs</strong>, product code, category, version if known, colour, quantity, order date, payment type, <strong>amount paid and any refund</strong>. If you have them, add discount codes, ad tags and a masked buyer ID or a first-time/repeat buyer label.</p></div>
+        <div class="request-row"><strong>Delivery and returns</strong><p>From Unicommerce and the warehouse sheet, send the <strong>order ID and item ID or product code</strong>, the <strong>shipping and delivery dates</strong>, and whether the order arrived. For returns, include the <strong>return ID, status and dates</strong>, <strong>how many came back, why</strong>, the warehouse grade and the batch if you track it. Use Shiprocket to fill in missing delivery results.</p></div>
+        <div class="request-row"><strong>Support and product files</strong><p>A few <strong>Freshdesk notes about fit, packing or colour</strong>, with order IDs if you have them. Please also send the <strong>current bag measurements</strong>, the <strong>ads we discussed</strong>, and links or screenshots for the website and Myntra.</p></div>
+        <div class="request-meta">CSV is fine. Let us know <strong>how long buyers have to return a bag</strong>, and use your usual secure way to share the files. Please <strong>leave out names, contact details and addresses</strong>.</div>
       </div>
       <div class="actions"><button class="btn" id="copy-data" type="button">Copy the data request</button><span id="copy-status" class="status" role="status"></span></div>
       <textarea id="copy-fallback" class="fallback-copy" aria-label="Data request to copy" rows="7" readonly hidden></textarea>

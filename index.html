@@ -95,11 +95,7 @@ details p,details li { margin:6px 0 9px; max-width:83ch; color:var(--muted); fon
 .tabs button:focus-visible,.panel:focus-visible { outline-offset:-4px; }
 .result { margin-top:7px; color:var(--muted); font-size:13px; }
 .result:empty { display:none; }
-.demo-ad { display:grid; grid-template-columns:1.15fr .85fr; gap:18px 28px; }
-.ad-copy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:8px; }
-.ad-copy > div { padding:8px 10px; border:1px solid var(--line); border-radius:6px; }
-.ad-copy > div:last-child { background:var(--soft); }
-.ad-copy dd { margin-top:3px; font-size:14px; font-weight:700; }
+.shopper-fit { max-width:560px; }
 .shopper-fit .fit { margin-top:8px; }
 .demo-return { max-width:560px; }
 .demo-return .top { margin-bottom:8px; }
@@ -129,7 +125,7 @@ details p,details li { margin:6px 0 9px; max-width:83ch; color:var(--muted); fon
 .targets dd { font-size:15px; }
 footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px; font-size:12px; color:var(--muted); }
 @media(max-width:750px) {
-  .hero,.demo-ad { grid-template-columns:1fr; }
+  .hero { grid-template-columns:1fr; }
   .hero { padding-top:30px; }
   h1 { max-width:15ch; }
 }
@@ -206,25 +202,16 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
 <h2 id="demo-title">What I’d change</h2>
 <div class="card prototype">
   <div class="tabs" role="tablist" aria-label="Prototype flows">
-    <button type="button" id="tab-promise" role="tab" aria-controls="promise" aria-selected="true">Fix the ad</button>
+    <button type="button" id="tab-promise" role="tab" aria-controls="promise" aria-selected="true">Check laptop fit</button>
     <button type="button" id="tab-return" role="tab" aria-controls="return" aria-selected="false" tabindex="-1">Try a return</button>
     <button type="button" id="tab-growth" role="tab" aria-controls="growth" aria-selected="false" tabindex="-1">Review ad sales</button>
   </div>
   <div class="panel" id="promise" role="tabpanel" aria-labelledby="tab-promise" tabindex="0">
-    <div class="demo-ad">
-      <div>
-        <h3>Commuter 28L ad</h3>
-        <dl class="ad-copy">
-          <div><dt class="meta">What the ad said</dt><dd>Fits up to 16-inch laptops</dd></div>
-          <div><dt class="meta">What we’d say</dt><dd>Fits up to 15.6-inch laptops</dd></div>
-        </dl>
-      </div>
-      <div class="shopper-fit">
-        <h3>What the buyer sees</h3>
-        <div class="fit"><label for="laptop">Laptop size
-          <select id="laptop"><option value="13">13″</option><option value="14">14″</option><option value="15.6" selected>15.6″</option><option value="16">16″</option></select>
-        </label><p class="note" id="fit-result" role="status">Official limit.</p></div>
-      </div>
+    <div class="shopper-fit">
+      <h3>Will my laptop fit in the Commuter 28L?</h3>
+      <div class="fit"><label for="laptop">Laptop size
+        <select id="laptop"><option value="13">13″</option><option value="14">14″</option><option value="15.6" selected>15.6″</option><option value="16">16″</option></select>
+      </label><p class="note" id="fit-result" role="status">Official limit.</p></div>
     </div>
     <details><summary>Show evidence</summary>
       <ul class="evidence-points">

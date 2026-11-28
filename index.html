@@ -40,7 +40,6 @@ input,select,textarea { width:100%; min-width:0; }
 textarea { min-height:190px; resize:vertical; }
 :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .wrap { width:min(1120px,calc(100% - 44px)); margin-inline:auto; }
-.sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .skip:focus { width:auto; height:auto; margin:0; padding:8px; clip-path:none; background:var(--card); z-index:2; }
 header { border-bottom:1px solid var(--line); }
 header .wrap,footer .wrap,.top { display:flex; align-items:center; justify-content:space-between; gap:8px 14px; flex-wrap:wrap; }
@@ -98,16 +97,16 @@ details p,details li { margin:6px 0 9px; max-width:83ch; color:var(--muted); fon
 .result { margin-top:7px; color:var(--muted); font-size:13px; }
 .result:empty { display:none; }
 .demo-ad { display:grid; grid-template-columns:1.15fr .85fr; gap:18px 28px; }
-.demo-spec { margin:3px 0 8px; }
-.demo-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px; }
+.ad-copy { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:8px; }
+.ad-copy > div { padding:8px 10px; border:1px solid var(--line); border-radius:6px; }
+.ad-copy > div:last-child { background:var(--soft); }
+.ad-copy dd { margin-top:3px; font-size:14px; font-weight:700; }
 .shopper-fit .fit { margin-top:8px; }
-#listing-claim { font-weight:700; }
 .demo-return { max-width:560px; }
 .demo-return .top { margin-bottom:8px; }
 .demo-return select { margin-top:4px; }
 .return-colours { max-width:240px; margin-top:9px; }
 .return-colours .swatches { margin-top:3px; }
-.result[data-flag=true] { border-left:3px solid var(--accent); padding-left:8px; color:var(--ink); font-weight:700; }
 .actions,.switch { display:flex; gap:7px; flex-wrap:wrap; }
 .actions { margin-top:8px; }
 .actions button,.switch button { font-size:13px; }
@@ -142,7 +141,7 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
   .causes h3,.causes summary,.signals dd,.tabs button,.ads,.ads .ratio { font-size:11px; }
   .causes:has(details[open]) { grid-template-columns:1fr; }
   .causes:has(details[open]) article { padding:9px 11px; }
-  .next,.demo-form { grid-template-columns:1fr; }
+  .next { grid-template-columns:1fr; }
   .next .cta { justify-self:start; }
   .ads td:nth-child(2) { width:22%; }
 }
@@ -209,25 +208,21 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
 <h2 id="demo-title">What I’d change</h2>
 <div class="card prototype">
   <div class="tabs" role="tablist" aria-label="Prototype flows">
-    <button type="button" id="tab-promise" role="tab" aria-controls="promise" aria-selected="true">Check the ad</button>
+    <button type="button" id="tab-promise" role="tab" aria-controls="promise" aria-selected="true">Fix the ad</button>
     <button type="button" id="tab-return" role="tab" aria-controls="return" aria-selected="false" tabindex="-1">Try a return</button>
     <button type="button" id="tab-growth" role="tab" aria-controls="growth" aria-selected="false" tabindex="-1">Review ad sales</button>
   </div>
   <div class="panel" id="promise" role="tabpanel" aria-labelledby="tab-promise" tabindex="0">
     <div class="demo-ad">
       <div>
-        <h3>Check the Commuter 28L ad</h3>
-        <p class="meta demo-spec">Bag spec · up to 15.6-inch laptops</p>
-        <form id="claim-form" class="demo-form">
-          <label class="sr" for="claim">Ad wording</label>
-          <input id="claim" value="Fits up to 16-inch laptops" maxlength="160" required>
-          <button class="cta" type="submit">Check wording</button>
-        </form>
-        <p class="result" id="claim-result" role="status"></p>
+        <h3>Commuter 28L ad</h3>
+        <dl class="ad-copy">
+          <div><dt class="meta">What the ad said</dt><dd>Fits up to 16-inch laptops</dd></div>
+          <div><dt class="meta">What we’d say</dt><dd>Fits up to 15.6-inch laptops</dd></div>
+        </dl>
       </div>
       <div class="shopper-fit">
         <h3>What the buyer sees</h3>
-        <p class="result" id="listing-claim" role="status" hidden></p>
         <div class="fit"><label for="laptop">Laptop size
           <select id="laptop"><option value="13">13″</option><option value="14">14″</option><option value="15.6" selected>15.6″</option><option value="16">16″</option></select>
         </label><p class="note" id="fit-result" role="status">Official limit.</p></div>
@@ -350,31 +345,6 @@ tabs.forEach((tab, i) => {
   };
 });
 
-const claim = get("claim");
-const inches = /(\d+(?:[.,]\d+)?)\s*(?:[-–—]\s*)?(?:inch(?:es)?\b|in\b|["”″])/gi;
-const litres = /(\d+(?:[.,]\d+)?)\s*(?:[-–—]\s*)?(?:l\b|lit(?:re|er)s?\b)/gi;
-function numbers(text, unit) {
-  return Array.from(text.matchAll(unit), match => Number(match[1].replace(",", ".")));
-}
-get("claim-form").onsubmit = event => {
-  event.preventDefault();
-  const sizes = numbers(claim.value, inches);
-  const capacities = numbers(claim.value, litres);
-  const fitMismatch = sizes.some(size => size > 15.6);
-  const capacityMismatch = capacities.some(capacity => capacity !== 28);
-  const flagged = fitMismatch || capacityMismatch;
-  const checked = sizes.length + capacities.length > 0;
-  get("claim-result").dataset.flag = String(capacityMismatch);
-  get("claim-result").textContent = capacityMismatch ? "Current capacity is 28L."
-    : fitMismatch ? "" : checked ? "The sizes in this ad match the spec." : "No size claim found. Ask Product to review.";
-  const listing = get("listing-claim");
-  listing.hidden = !flagged;
-  listing.textContent = flagged ? "28L. Fits laptops up to 15.6 inches." : "";
-};
-claim.oninput = () => {
-  get("claim-result").textContent = "";
-  get("listing-claim").hidden = true;
-};
 const fit = {
   "13":"Room to spare. Check your model.",
   "14":"Likely comfortable. Check your model.",

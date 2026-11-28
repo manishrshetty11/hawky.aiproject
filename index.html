@@ -1,506 +1,316 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A product prototype for Breltz Commuter 28L fit, return reasons, and pilot measurement.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="light">
-<title>Breltz · Commuter 28L fit & returns</title>
-<style>
-:root{--ink:#172822;--muted:#54655e;--paper:#f6f5ef;--card:#fffefa;--line:#dedfd3;--forest:#174436;--forest-dark:#12372c;--sage:#e9ede2;--mint:#e9f1e6;--warn:#f5ebd7;--warn-ink:#634216;--radius:20px;--body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:Georgia,"Times New Roman",serif}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--body)}button,select,textarea{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.57}a{color:var(--forest)}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #9a651c;outline-offset:4px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--display);font-weight:400;letter-spacing:-.045em;line-height:1.03}h1{font-size:clamp(42px,6.3vw,82px)}h2{font-size:clamp(35px,5vw,58px)}h3{line-height:1.3}p+p{margin-top:10px}.wrap{max-width:1190px;margin:auto;padding:0 30px}.top{background:var(--card);border-bottom:1px solid var(--line)}.top-inner{min-height:79px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.wordmark{font:700 30px/1 var(--display);letter-spacing:-.07em;color:var(--ink);text-decoration:none;display:inline-flex;gap:12px;align-items:center}.wordmark span{width:34px;height:34px;border-radius:10px;background:var(--forest);display:grid;place-items:center;color:#f6f5ef;font:italic 700 22px var(--display)}nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}nav a{color:var(--muted);font-weight:650;font-size:13px;text-decoration:none;padding:10px 13px;border-radius:8px;white-space:nowrap}nav a:hover{background:var(--sage);color:var(--ink)}nav a[aria-current="page"]{background:var(--forest);color:#fff}.plain{background:none;color:var(--muted);border:0;font-size:13px;padding:8px;text-decoration:underline;text-underline-offset:3px}.context{padding-top:24px;padding-bottom:18px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px}.case{display:inline-flex;gap:9px;align-items:center;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.case::before{content:"";width:7px;height:7px;border-radius:50%;background:#789278}.screen{padding-bottom:52px}.screen.enter{animation:arrive .25s ease-out both}@keyframes arrive{from{opacity:.76;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.hero{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(28px,5vw,76px);align-items:center}.product{position:relative;margin:0;border:1px solid #d7dbcf;border-radius:var(--radius);background:var(--sage);overflow:hidden;min-width:0}.product img{display:block;width:100%;height:auto;aspect-ratio:1.06;object-fit:cover;object-position:center 52%;background:#e9ece1}.product-label{position:absolute;top:18px;left:18px;background:#f8f8f1;border:1px solid #dce0d4;border-radius:30px;padding:8px 12px;color:#263c31;font-size:11px;font-weight:750;letter-spacing:.1em}.product figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-top:1px solid #d7dbcf;color:var(--muted);font-size:12px}.variant{color:var(--ink);font-weight:700}.variant::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:#748670;vertical-align:0}.kicker{margin-bottom:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:var(--forest)}.lead{font-size:17px;max-width:61ch;margin-top:15px;color:var(--muted)}.spec{display:flex;gap:16px;flex-wrap:wrap;color:var(--forest);font-weight:700;font-size:13px;margin:21px 0 16px;padding-top:16px;border-top:1px solid var(--line)}.spec span+span{border-left:1px solid var(--line);padding-left:16px}.fit-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:15px}.fit-box label{display:block;font-weight:750;margin-bottom:8px}.input-row{display:flex;gap:9px}.input-row select{flex:1;min-width:0}.btn{background:var(--forest);border:1px solid var(--forest);border-radius:8px;padding:10px 16px;color:white;font-weight:700;font-size:13px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover:not(:disabled){background:var(--forest-dark)}.btn.secondary{background:var(--card);border-color:#bcc6ba;color:var(--forest)}.btn.secondary:hover:not(:disabled){background:var(--mint)}select{min-height:44px;border:1px solid #acb8ac;border-radius:8px;color:var(--ink);background:#fffefa;padding:8px 9px;font-size:14px}.callout{background:var(--mint);padding:13px 15px;border-radius:10px;margin-top:12px;font-size:13px}.callout.warn{background:var(--warn);color:var(--warn-ink)}.callout strong{display:block;margin-bottom:3px}.hero-note{font-size:12px;color:var(--muted);margin-top:12px}.link{font-size:13px;font-weight:700;text-underline-offset:3px}.link:hover{text-decoration-thickness:2px}.evidence{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.evidence div{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.evidence strong{display:block;font-size:19px;font-variant-numeric:tabular-nums}.evidence p{font-size:12px;color:var(--muted)}
-.page-head{margin:10px 0 26px}.grid{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(260px,.76fr);gap:20px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,30px);min-width:0}.panel h3{font-size:17px;margin-bottom:7px}.body-muted{color:var(--muted);font-size:14px}.role{display:inline-flex;border:1px solid #cbd6c8;border-radius:100px;padding:4px 9px;color:var(--forest);background:var(--mint);font-size:11px;font-weight:750}.order{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:17px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.order h3{margin-bottom:1px}.choice-list{border:0;padding:0;margin:0;min-inline-size:0}.choice-list legend{font-weight:750;margin-bottom:8px}.choice{display:flex;gap:9px;padding:10px 12px;margin-bottom:7px;border:1px solid var(--line);border-radius:8px;align-items:center;cursor:pointer;color:var(--ink);font-size:14px}.choice:hover,.choice:has(input:checked){background:var(--mint);border-color:#a9bda8}.choice input{accent-color:var(--forest);width:17px;height:17px;flex:0 0 auto}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:17px}.hint{color:var(--muted);font-size:12px;margin-top:11px}.step-list{padding-left:20px;margin:7px 0 0}.step-list li{padding:3px 0}.quiet-panel{background:#edf0e6}.ledger{display:grid;gap:13px}.ledger .evidence{margin:0}.ledger .evidence div{padding:13px 14px}.ledger .evidence strong{font-size:27px}.ledger .panel{border-radius:15px}.record{padding:13px 14px;margin:12px 0;background:#f2f3eb;border:1px solid #e1e3d8;border-radius:10px}.record p{font-size:13px;margin-top:4px}.record .role{margin-top:8px}.empty{font-size:14px;color:var(--muted);padding:15px 0 4px}.overflow{overflow-x:auto}.table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left;font-size:13px}.table th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.065em;text-align:left}.table td,.table th{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.table td:first-child,.table th:first-child{padding-left:0}.table tr:last-child td{border-bottom:0}.table strong{color:var(--forest)}.table .num{font-variant-numeric:tabular-nums;width:70px;text-align:center}.brief{display:grid;gap:16px}.brief h3{margin-bottom:8px}.brief .panel{padding:23px}.brief .table td:first-child{min-width:135px}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini p{font-size:13px;color:var(--muted)}.mini strong{font-size:14px;display:block;margin-bottom:5px}.mini>div{padding:12px 14px;background:#f2f4ec;border-radius:10px}.foot{border-top:1px solid var(--line);font-size:12px;color:var(--muted);padding:15px 0 25px}.foot-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.error{color:#854329;font-size:13px;margin-top:8px}
-@media(max-width:840px){.wrap{padding-left:20px;padding-right:20px}.top-inner{padding-top:13px;padding-bottom:12px;min-height:auto;gap:8px}.top-inner nav{order:3;width:100%}.hero{gap:22px}.evidence{gap:7px}.evidence div{padding:10px}.input-row{flex-wrap:wrap}.fit-box .btn{flex:0 0 auto}.mini{grid-template-columns:1fr}}
-@media(max-width:610px){.wrap{padding-left:16px;padding-right:16px}.hero,.grid,.evidence{grid-template-columns:1fr}.hero>div{grid-row:1}.hero{gap:18px}.product img{aspect-ratio:1.34;object-position:center 48%}nav{gap:4px}nav a{font-size:12px;padding:8px 9px}.context{align-items:flex-start;font-size:11px;padding-top:17px}.case{letter-spacing:.04em}.evidence{grid-template-columns:1fr 1fr}.evidence div:last-child{grid-column:1/-1}.ledger .evidence{grid-template-columns:repeat(3,1fr)}.ledger .evidence div:last-child{grid-column:auto}.ledger .evidence strong{font-size:20px}.ledger .evidence p{font-size:11px}.lead{font-size:15px}.page-head{margin-bottom:17px}.table td,.table th{padding-right:6px}.screen{padding-bottom:30px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.case-hero{background:var(--forest-dark);color:#fffefa;border-radius:var(--radius);padding:clamp(25px,5vw,56px);display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:end}.case-hero h1{font-size:clamp(37px,5.5vw,70px);max-width:16ch}.case-hero .kicker,.case-hero .lead{color:#d8e6d6}.case-hero .btn{background:#fffefa;color:var(--forest-dark);border-color:#fffefa}.case-hero .btn:hover{background:#e3eddf}.case-hero .link{color:#e8f2e4}.hero-proof{padding:18px;border:1px solid #63877a;border-radius:14px;background:#23483c}.hero-proof dt{color:#e0e9de;font-size:12px}.hero-proof dd{margin:0 0 7px;font-size:23px;font-weight:700}.hero-proof dd:last-child{margin-bottom:0}.stack{display:grid;gap:16px;margin-top:17px}.section-note{color:var(--muted);margin:6px 0;font-size:13px}.source-time{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:4px;white-space:nowrap}.order-branch{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:13px}.branch{background:var(--sage);border-radius:12px;padding:16px}.branch h4{margin:0 0 5px;font-size:15px}.branch p{margin:0;font-size:13px;color:var(--muted)}.rates{margin:9px 0 0;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.rates span{display:flex;flex-direction:column}.rates strong{font-size:19px}.decision-table td:first-child{min-width:135px}.decision-table td:nth-child(2){min-width:210px}.decision-table td:nth-child(3){min-width:180px}.subhead{margin-top:17px!important}.panel summary{color:var(--forest);font-weight:750;cursor:pointer}.panel details+details{margin-top:12px}.inline-label{display:block;margin:13px 0 7px;font-weight:750;font-size:13px}.check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:13px}.check input{accent-color:var(--forest);flex:0 0 auto;margin-top:4px}.touchpoints{display:grid;gap:11px}.touchpoints details{margin:0!important;padding:10px;border:1px solid var(--line);border-radius:9px}.touchpoints details p{margin:7px 0 0;font-size:13px}.money-table td,.money-table th{white-space:nowrap}.money-table td:first-child{white-space:normal;min-width:128px}.money-table td:last-child{font-weight:700}.pilot-summary{margin-top:13px}.inline-facts{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px;margin-top:9px;font-size:13px}
-@media(max-width:670px){.case-hero,.order-branch{grid-template-columns:1fr;gap:14px}.hero-proof{margin:0}.case-hero .lead{font-size:15px}.branch{padding:13px}.decision-table td:first-child{min-width:120px}.stack{gap:12px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Breltz discovery follow-up: what to verify, a short data request, and the first decision on website returns.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>Breltz · Returns discovery follow-up</title>
+  <style>
+    :root {
+      --paper: #f6f5ee; --white: #fffefa; --ink: #202d25; --muted: #506157;
+      --forest: #184536; --dark: #15362b; --mint: #e9efe3; --border: #d9decf;
+      --gold: #99661c; --radius: 18px;
+      --body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --display: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 15px/1.6 var(--body); }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.05; letter-spacing: -.045em; }
+    h1 { font-size: clamp(42px, 7.3vw, 87px); max-width: 13ch; }
+    h2 { font-size: clamp(31px, 5vw, 49px); }
+    h3 { font-size: 17px; line-height: 1.35; }
+    a { color: var(--forest); text-underline-offset: 3px; }
+    button, select, textarea { font: inherit; }
+    button, select, summary { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { max-width: 1070px; padding: 0 28px; margin: auto; }
+    .skip { position: fixed; top: -70px; left: 20px; z-index: 2; background: var(--white); padding: 12px; }
+    .skip:focus { top: 12px; }
+    .mast { border-bottom: 1px solid var(--border); background: var(--white); }
+    .mast .wrap { min-height: 69px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font: 700 28px/1 var(--display); text-decoration: none; letter-spacing: -.07em; }
+    .brand span { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 9px; color: var(--white); background: var(--forest); font-size: 20px; }
+    .mast-note { color: var(--muted); font-size: 12px; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr); gap: 35px;
+      align-items: end; margin-top: 23px; padding: clamp(24px, 5.7vw, 50px);
+      color: var(--white); border-radius: 24px; background: var(--dark); overflow: hidden;
+    }
+    .eyebrow { color: var(--forest); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .11em; margin-bottom: 10px; }
+    .hero .eyebrow, .hero .intro { color: #dce9da; }
+    .intro { color: var(--muted); max-width: 68ch; margin-top: 11px; font-size: 15px; }
+    .hero .intro { max-width: 54ch; margin-top: 15px; font-size: 16px; }
+    .hero aside { background: #25493b; padding: 16px 18px; border: 1px solid #648375; border-radius: 13px; }
+    .hero dt { color: #e6eee2; font-size: 12px; }
+    .hero dd { font-size: 25px; font-weight: 750; line-height: 1.3; margin-bottom: 10px; }
+    .hero dd:last-child { margin-bottom: 0; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 43px; gap: 7px;
+      padding: 9px 14px; border: 1px solid var(--forest); border-radius: 8px; background: var(--forest);
+      color: white; font-size: 13px; font-weight: 750; text-decoration: none;
+    }
+    .btn:hover { background: var(--dark); }
+    .hero .btn { margin-top: 19px; color: var(--dark); background: var(--white); border-color: var(--white); }
+    .hero .btn:hover { background: #dfeadc; }
+    .block { padding: 34px 0 0; scroll-margin-top: 16px; }
+    .block + .block { margin-top: 3px; }
+    .section-head { margin-bottom: 15px; }
+    .section-head .eyebrow { margin-bottom: 5px; }
+    .panel { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); }
+    .finding-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .finding { padding: 15px; }
+    .finding p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+    .time { display: block; color: var(--muted); font-size: 11px; font-weight: 650; margin-top: 7px; }
+    .plan { padding: 0 19px; }
+    .plan-step { display: grid; grid-template-columns: 125px 1fr; gap: 15px; padding: 16px 0; }
+    .plan-step + .plan-step { border-top: 1px solid var(--border); }
+    .plan-step p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+    .timing { font-size: 12px; font-weight: 750; color: var(--forest); }
+    .request { overflow: hidden; }
+    .request-row { display: grid; grid-template-columns: 155px 1fr; gap: 15px; padding: 14px 18px; }
+    .request-row + .request-row { border-top: 1px solid var(--border); }
+    .request-row strong { font-size: 13px; color: var(--forest); }
+    .request-row p { font-size: 14px; color: var(--muted); }
+    .request-meta { background: var(--mint); padding: 14px 18px; color: var(--ink); font-size: 13px; border-top: 1px solid var(--border); }
+    .actions { margin-top: 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .status { color: var(--muted); font-size: 12px; }
+    .fallback-copy { width: 100%; margin-top: 12px; color: var(--ink); background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .readout { background: var(--mint); padding: 17px; }
+    .readout p { margin-top: 5px; font-size: 14px; color: var(--muted); }
+    .readout + details { margin-top: 11px; }
+    details { border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; background: var(--white); }
+    details + details { margin-top: 8px; }
+    details > summary { color: var(--forest); font-size: 14px; font-weight: 750; }
+    details p { margin-top: 9px; color: var(--muted); font-size: 14px; }
+    .example-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; margin-top: 12px; }
+    .example-grid label { display: block; font-weight: 750; font-size: 13px; margin-bottom: 5px; }
+    select { width: 100%; min-height: 41px; background: var(--white); color: var(--ink); border: 1px solid #a8b3a6; border-radius: 7px; padding: 6px 8px; }
+    .example-result { background: var(--mint); border-radius: 9px; padding: 12px; }
+    .example-result strong { font-size: 13px; color: var(--forest); }
+    .example-result p { margin-top: 4px; font-size: 13px; }
+    .example-result p + strong { display: block; margin-top: 10px; }
+    .legacy { scroll-margin-top: 16px; display: block; height: 0; }
+    .foot { margin-top: 31px; padding: 16px 0 22px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 19px; }
+      .hero { grid-template-columns: 1fr; gap: 16px; }
+      .hero aside dl { display: flex; gap: 10px 18px; flex-wrap: wrap; }
+      .hero dd { margin: 0; }
+      .finding-list { grid-template-columns: 1fr; }
+      .block { padding-top: 27px; }
+    }
+    @media (max-width: 490px) {
+      .plan-step, .request-row, .example-grid { grid-template-columns: 1fr; gap: 4px; }
+      .hero aside dl { display: grid; grid-template-columns: 1fr 1fr; }
+      .hero aside dl > div:last-child { grid-column: 1 / -1; }
+      .hero dd { font-size: 20px; }
+      .hero .intro { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="wordmark" href="#case"><span aria-hidden="true">B</span>breltz.</a>
-    <nav aria-label="Prototype">
-      <a href="#case" aria-current="page">Case overview</a>
-      <a href="#fit">Fit check</a>
-      <a href="#return">Return request</a>
-      <a href="#review">Team review</a>
-      <a href="#approach">Approach &amp; data</a>
-    </nav>
-    <button id="reset" class="plain" type="button">Reset demo</button>
-  </div>
-</header>
-<main class="wrap">
-  <div class="context"><span class="case">Product case study · Manish R Shetty</span><span>Fictional client · interactive demo</span></div>
-
-  <section class="screen" id="case" aria-labelledby="case-heading">
-    <div class="case-hero">
-      <div>
-        <p class="kicker">Discovery follow-up · Breltz</p>
-        <h1 id="case-heading" tabindex="-1">Why are orders coming back?</h1>
-        <p class="lead">Breltz reports about 30% coming back to the warehouse. Some never reached the customer. Others reveal a gap between what a buyer expected and the bag they received.</p>
-        <div class="actions"><a class="btn" href="#approach">Read the pilot plan</a><a class="link" href="#fit">Try the shopper demo →</a></div>
-      </div>
-      <dl class="hero-proof">
-        <dt>Website customer returns</dt><dd>21–22%</dd>
-        <dt>Website target in two quarters</dt><dd>Below 12%</dd>
-        <dt>Contribution margin, current → target</dt><dd>~9% → ≥18%</dd>
-      </dl>
+  <a class="skip" href="#main">Skip to brief</a>
+  <header class="mast">
+    <div class="wrap">
+      <a class="brand" href="#case"><span aria-hidden="true">B</span>breltz.</a>
+      <span class="mast-note">Discovery follow-up · Manish R Shetty</span>
     </div>
-    <div class="stack">
-      <div class="panel">
-        <h3>Two types of orders return to the warehouse</h3>
-        <p class="section-note">The reported ~30% combines both. The call does not give matching counts, denominators or windows for reconciling that figure.</p>
-        <div class="order-branch">
-          <div class="branch"><h4>Never delivered · RTO</h4><p>Ops estimated 17–18% of COD orders became RTO. COD is ~35% of website orders. Refusal and failed contact need a delivery intervention.</p><span class="source-time">Ops · 02:25–02:52</span></div>
-          <div class="branch"><h4>Delivered · customer returns</h4><div class="rates"><span><strong>21–22%</strong>Website</span><span><strong>31%</strong>Myntra</span><span><strong>13–14%</strong>Amazon</span></div><span class="source-time">Ops · 02:52–03:05</span></div>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>What could be driving returns after delivery?</h3>
-        <p class="body-muted">Start with facts the team can verify and correct. Test how common the other explanations are using order outcomes and customer accounts.</p>
-        <div class="overflow"><table class="table decision-table">
-          <thead><tr><th scope="col">Possible cause</th><th scope="col">Evidence from the call</th><th scope="col">What we’d do</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Laptop fit and scale</strong></td><td>Carousel says 16″. Ops confirms 15.6″ as the V2 limit. A creator demo shows a packed bag without a verified device model.<span class="source-time">Growth, Ops and CX · 09:53–10:50</span></td><td><strong>Start here.</strong> Correct the claim at the ad, then improve fit guidance and verify device dimensions.</td></tr>
-            <tr><td><strong>Colour in creator reels</strong></td><td>CX hears that Sage reads greyer and Dusty Rose browner in person. Growth describes filters and warm lighting in creator content.<span class="source-time">CX and Growth · 11:06–11:33</span></td><td>Check creative against neutral-light references for the actual colourway. Measure colour-related returns.</td></tr>
-            <tr><td><strong>Old Myntra listing</strong></td><td>CX saw old sleeve photos and suspected a 30L title. Growth says Amazon was updated.<span class="source-time">CX and Growth · 12:41–13:11</span></td><td><strong>Verify now.</strong> Marketplace owner checks the live page, corrects it if needed, then verifies publication.</td></tr>
-            <tr><td><strong>Ordering two colours</strong></td><td>CX sees some sale buyers order two colours and return one. Conversion reportedly rose after free prepaid returns. The effect on returns was not isolated.<span class="source-time">CX, CEO and Ops · 11:50–12:24</span></td><td>Measure same-SKU, different-colour baskets and partial returns. Test an optional exchange when it suits the customer.</td></tr>
-            <tr><td><strong>V2, production and timing</strong></td><td>V2 launched in February, the claim changed in March and ads scaled from April. Production partly moved to Ludhiana. ~75–80% of Commuter returns graded A.<span class="source-time">CEO, Growth and Ops · 04:11–04:44, 06:37–06:56, 10:22</span></td><td>Measure sample sleeves across lots. Grade A records condition. Compare fit reasons per delivered unit by lot and version.</td></tr>
-          </tbody>
-        </table></div>
-        <p class="hint">Reason capture is part of the pilot. CX said more than half choose a generic reason. Start with claim accuracy, version accuracy and better reason capture because each can be checked promptly and has a clear owner. · 05:14–05:51</p>
-      </div>
-      <div class="grid">
-        <form class="panel" id="claim-form">
-          <h3>Check the claim before the ad goes live</h3>
-          <p class="body-muted">Try the V2 carousel example. Product owns the spec. Growth owns the creative and its release.</p>
-          <label class="inline-label" for="claim-copy">Laptop fit copy in this ad</label>
-          <select id="claim-copy">
-            <option value="old">Fits up to 16-inch laptops</option>
-            <option value="verified">Official fit up to 15.6 inches</option>
-          </select>
-          <label class="check"><input type="checkbox" id="claim-product"> Product checked this SKU and version</label>
-          <div class="actions"><button class="btn">Check claim for release</button></div>
-          <div id="claim-result" class="callout" role="status" hidden></div>
-          <p class="hint">Currently the agency proposes copy and Growth approves in WhatsApp. Product generally doesn’t review the claims. · 16:19–16:35</p>
-        </form>
-        <div class="panel">
-          <h3>Put the guidance where customers decide</h3>
-          <div class="touchpoints">
-            <details open><summary>Ad or creator Reel</summary><p>Use the verified claim in the creative itself. Label the device used in a packing demo, and include a neutral-light colour reference.</p></details>
-            <details><summary>Assisted WhatsApp COD order</summary><p>Before placing the order, ask which laptop model and case the shopper uses. Share the relevant fit guidance or offer a bag with a verified fit.</p></details>
-            <details><summary>Day one after delivery</summary><p>Test a short compartment guide for eligible Commuter buyers. Measure support load, fit-related returns and customer satisfaction.</p></details>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen" id="fit" aria-labelledby="fit-heading" hidden>
-    <div class="hero">
-      <figure class="product">
-        <img src="commuter.jpg" width="776" height="850" alt="Concept photograph of a structured sage green commuter backpack" fetchpriority="high">
-        <span class="product-label">COMMUTER / 28L</span>
-        <figcaption><span class="variant">Sage Green mock-up</span><span>Colour reference pending</span></figcaption>
-      </figure>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="hero" id="case" aria-labelledby="brief-title">
       <div>
-        <p class="kicker">Commuter 28L · Current model</p>
-        <h1 id="fit-heading" tabindex="-1">Will it fit your workday?</h1>
-        <p class="lead">Check your laptop before you choose the bag. Leave room for the rest of what you carry.</p>
-        <div class="spec"><span>28 L capacity</span><span>Built-in padded compartment</span></div>
-        <form class="fit-box" id="fit-form">
-          <label for="device">Which laptop are you bringing?</label>
-          <div class="input-row">
-            <select id="device" required>
-              <option value="">Choose a device</option>
-              <option value="mac">16-inch MacBook Pro</option>
-              <option value="smaller">Laptop up to 15.6 inches</option>
-              <option value="other">Other model or laptop case</option>
+        <p class="eyebrow">First-week proposal</p>
+        <h1 id="brief-title">A plan to diagnose website returns.</h1>
+        <p class="intro">Start with the Commuter 28L. Verify what buyers were shown, connect their orders to what happened after delivery, and bring back one change worth testing.</p>
+        <a class="btn" href="#data">See the data we need <span aria-hidden="true">↓</span></a>
+      </div>
+      <aside aria-label="Reported figures and CEO goals">
+        <dl>
+          <div><dt>Website customer returns</dt><dd>~21–22%</dd></div>
+          <div><dt>Two-quarter website goal</dt><dd>Below 12%</dd></div>
+          <div><dt>Contribution margin</dt><dd>~9% → ≥18% goal</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="block" aria-labelledby="signals-title">
+      <div class="section-head">
+        <p class="eyebrow">What we know</p>
+        <h2 id="signals-title">Start with the strongest evidence.</h2>
+      </div>
+      <div class="finding-list">
+        <article class="panel finding">
+          <h3>A verified claim conflict</h3>
+          <p>The Commuter carousel says 16 inches. Ops says V2 officially supports up to 15.6 inches. The reported 16-inch MacBook fit tightly and strained the zip.</p>
+          <span class="time">Discovery call · 09:53–10:40</span>
+        </article>
+        <article class="panel finding">
+          <h3>Other causes to check</h3>
+          <p>CX flagged colour differences, possible old Myntra photos and sale orders in two colours. Most returned Commuters were graded A, which tells us condition. Sleeve tolerance by lot is still open.</p>
+          <span class="time">06:37–06:56, 11:06–12:54</span>
+        </article>
+        <article class="panel finding">
+          <h3>Two different return outcomes</h3>
+          <p>The ~30% headline includes RTO. Use completed customer returns per delivered order and RTO per dispatched order, with payment type visible.</p>
+          <span class="time">02:07–03:05</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="approach" aria-labelledby="approach-title">
+      <div class="section-head">
+        <p class="eyebrow">What we’ll do</p>
+        <h2 id="approach-title">A decision at each step.</h2>
+      </div>
+      <div class="panel plan">
+        <article class="plan-step">
+          <span class="timing">Before the exports</span>
+          <div><h3>Correct what we can verify.</h3><p>Product confirms the V2 fit spec. Growth fixes the claim in the creative itself and checks which laptop appears in the video. The marketplace owner checks the live Myntra title and images against V2.</p></div>
+        </article>
+        <article class="plan-step">
+          <span class="timing">Once data arrives</span>
+          <div><h3>Find out why returns recur.</h3><p>Trace a kept order and a returned order to validate the join, then size the cohort. Have CX review a sample with the same reason categories. Compare fit, colour, and packing issues within the same model and period. Check lots if fit issues cluster, and report source and reason coverage.</p></div>
+        </article>
+        <article class="plan-step">
+          <span class="timing">At the first readout</span>
+          <div><h3>Pick one change to test.</h3><p>If fit issues dominate the reviewed returns, test richer device and packing guidance on an already accurate product page. If colour or a listing issue explains more, prioritise that correction and track the affected variants.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="data" aria-labelledby="data-title">
+      <div class="section-head">
+        <p class="eyebrow">What we need from Breltz</p>
+        <h2 id="data-title">The short data request.</h2>
+        <p class="intro">Send existing exports for the same recent order window, including kept orders. Include outcomes through the export date and tell us when the return window closes.</p>
+      </div>
+      <div class="panel request">
+        <div class="request-row"><strong>Shopify order items</strong><p>Order ID, line ID if available, SKU and colour, order date, payment type, amount paid and refunded, discount code or UTM if captured.</p></div>
+        <div class="request-row"><strong>Unicommerce + returns sheet</strong><p>Order ID and line ID or SKU, dispatch and delivery status and dates, return request and completion dates, reason, QC grade, and lot if tracked.</p></div>
+        <div class="request-row"><strong>Customer context</strong><p>A small set of anonymised Freshdesk notes on fit or colour, with order IDs if available. Include the current Commuter spec, carousel and product page. A link or screenshot of the live Myntra listing is enough.</p></div>
+        <div class="request-meta">CSV exports are fine. Use your existing secure sharing channel and omit customer names, contact details and addresses.</div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="copy-data" type="button">Copy request checklist</button>
+        <span class="status" id="copy-status" role="status"></span>
+      </div>
+      <textarea class="fallback-copy" id="copy-fallback" aria-label="Request checklist to copy" rows="7" readonly hidden></textarea>
+    </section>
+
+    <section class="block" id="readout" aria-labelledby="readout-title">
+      <div class="section-head">
+        <p class="eyebrow">What we’ll bring back</p>
+        <h2 id="readout-title">One baseline. One ranked cause list. One pilot.</h2>
+      </div>
+      <div class="panel readout">
+        <h3>Use the first review to decide where to act.</h3>
+        <p>Show counts and rates for delivered orders and RTO, the share we could link, and the top return reasons with their evidence. Bring an owner and a test for the first fix. Keep the &lt;12% website return and ≥18% margin goals as business targets while we size what each fix can contribute.</p>
+      </div>
+      <details>
+        <summary>How we’ll measure the pilot</summary>
+        <p>Use eligible Commuter cohorts after the return window closes. If testing fit guidance, randomise visitors between two accurate product pages and apply the same return reason capture in both groups. Compare reviewed avoidable returns and all completed returns per delivered order, and check conversion, kept orders per visitor and support load. Review unknown reasons explicitly.</p>
+        <p>Creator-code redemptions can give a first descriptive cut. To compare return-adjusted ROAS by creative or size contribution, add matched ad spend and actual product, fulfilment and reverse costs after the baseline is reliable. Creator codes and UTMs describe observed sources.</p>
+      </details>
+    </section>
+
+    <section class="block" id="example" aria-labelledby="example-title">
+      <span class="legacy" id="fit"></span><span class="legacy" id="return"></span><span class="legacy" id="review"></span>
+      <div class="section-head">
+        <p class="eyebrow">Prototype example</p>
+        <h2 id="example-title">What would we do with one return?</h2>
+      </div>
+      <details id="example-panel">
+        <summary>Try a sample Commuter order</summary>
+        <p>Sample order BR-DEMO-1048 · Commuter 28L V2 · Delivered. The customer’s decision and order are illustrative.</p>
+        <div class="example-grid">
+          <div>
+            <label for="reason">What did the customer report?</label>
+            <select id="reason">
+              <option value="fit">Laptop went in, but the zip strained</option>
+              <option value="compartment">Couldn’t find the laptop compartment</option>
+              <option value="colour">Sage looked different in person</option>
             </select>
-            <button class="btn">Check laptop fit</button>
           </div>
-          <div id="fit-result" class="callout" role="status" hidden><strong id="fit-result-title"></strong><span id="fit-result-body"></span></div>
-          <p class="hero-note">Official limit is 15.6 inches. Laptop shape, case thickness, and zip clearance can change the fit.</p>
-        </form>
-        <details class="hero-note"><summary class="link">How to check your packed fit</summary><p>Measure your laptop with its case. Consider the lunch box, bottle, and charger you carry at the same time. Confirm the zip can close freely when packed.</p></details>
-        <p class="hero-note"><a class="link" href="#return">Try a return on a sample delivered order →</a></p>
-      </div>
-    </div>
-    <div class="evidence" aria-label="Discovery call figures">
-      <div><strong>21–22%</strong><p>Reported website returns after delivery</p></div>
-      <div><strong>75–80%</strong><p>Commuter returns graded A by Ops</p></div>
-      <div><strong>16″ → 15.6″</strong><p>Carousel claim compared with official fit</p></div>
-    </div>
-  </section>
-
-  <section class="screen" id="return" aria-labelledby="return-heading" hidden>
-    <div class="page-head">
-      <p class="kicker">Customer experience</p>
-      <h2 id="return-heading" tabindex="-1">Tell us what didn’t work.</h2>
-      <p class="lead">Choose a reason for this sample order. If there’s a quick fit check that might help, you can try it before deciding.</p>
-    </div>
-    <div class="grid">
-      <form class="panel" id="return-form">
-        <div class="order"><div><h3>Commuter 28L · Sage Green</h3><p class="body-muted">Order BR-DEMO-1048 · Website · V2</p></div><span class="role">Delivered</span></div>
-        <fieldset class="choice-list" id="return-reasons">
-          <legend>What happened when you tried the bag?</legend>
-          <label class="choice"><input type="radio" name="reason" value="physical">My laptop is too large for the sleeve</label>
-          <label class="choice"><input type="radio" name="reason" value="compartment">I couldn’t find or use the laptop compartment</label>
-          <label class="choice"><input type="radio" name="reason" value="capacity">My laptop fits, but my other things don’t</label>
-          <label class="choice"><input type="radio" name="reason" value="color">The colour looks different in person</label>
-          <label class="choice"><input type="radio" name="reason" value="other">Another reason</label>
-        </fieldset>
-        <div class="callout" id="compartment-guide" hidden>
-          <strong>Try the built-in padded compartment</strong>
-          <span>The current model has a built-in sleeve. Check that you’re using the padded section, then close the bag without forcing the zip.</span>
-          <div class="actions"><button type="button" class="btn secondary" id="guide-helped">The guide helped</button></div>
-        </div>
-        <div class="callout" id="exchange-offer" hidden>
-          <strong>Would a different colour help?</strong>
-          <span>Register an exchange preference if you’d like another colour. In a live flow, show verified photos and available stock before confirming the swap.</span>
-          <div class="actions"><button type="button" class="btn secondary" id="exchange-preferred">I’d prefer a colour exchange</button></div>
-        </div>
-        <p class="error" id="return-error" role="alert" hidden>Select a reason to continue.</p>
-        <div class="actions"><button class="btn" id="return-submit">Continue with return</button></div>
-        <p class="hint">This request stays in the demo. It does not contact Breltz or schedule a pickup.</p>
-      </form>
-      <aside class="panel quiet-panel">
-        <h3 id="return-outcome-heading">What Breltz sees</h3>
-        <p class="body-muted" id="return-outcome" role="status">Your specific reason will appear in Team review, tied to this sample order.</p>
-        <div class="actions"><a href="#review" class="btn secondary">Open team review</a></div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="screen" id="review" aria-labelledby="review-heading" hidden>
-    <div class="page-head">
-      <p class="kicker">Growth · Product · Customer Experience</p>
-      <h2 id="review-heading" tabindex="-1">Turn a return reason into an action.</h2>
-      <p class="lead">Sample website cohort for Commuter 28L V2. Delivery, return, and source records are synthetic. See which actions each reason supports and how refunds can change the ad decision.</p>
-    </div>
-    <div class="grid">
-      <div class="ledger">
-        <div class="evidence" aria-label="Sample cohort totals">
-          <div><strong id="delivered-metric">200</strong><p>Delivered orders</p></div>
-          <div><strong id="returned-metric">44</strong><p>Completed returns</p></div>
-          <div><strong id="rate-metric">22.0%</strong><p>Completed return rate</p></div>
-        </div>
-        <div class="panel">
-          <h3>Completed returns by reason</h3>
-          <p class="body-muted">One primary reason per returned order.</p>
-          <div class="overflow">
-            <table class="table">
-              <thead><tr><th scope="col">Reason</th><th scope="col" class="num">Orders</th><th scope="col">Action &amp; owner</th></tr></thead>
-              <tbody id="reason-rows"></tbody>
-            </table>
+          <div class="example-result" role="status" aria-live="polite" aria-atomic="true">
+            <strong>What we’d check</strong>
+            <p id="example-check">Confirm the device and case dimensions, V2 spec and the claim the buyer saw. Measure the sleeve if similar complaints cluster by lot.</p>
+            <strong>Proposed action and owner</strong>
+            <p id="example-action">Product verifies the fit. Growth corrects any claim above the verified limit. CX records the specific reason.</p>
           </div>
-          <p class="hint">Reason code shows what happened. CX and Product review the evidence before calling a return avoidable. Measure the cohort after its return window closes. RTO uses dispatched orders and stays outside this rate.</p>
         </div>
-      </div>
-      <aside class="panel">
-        <h3>Incoming customer feedback</h3>
-        <p class="body-muted">Requests and exchange preferences enter the queue first. Completed returns enter the cohort rate.</p>
-        <p id="empty-queue" class="empty">No new requests in this session. Try the sample return to see how the queue works.</p>
-        <div id="queue" class="record" hidden aria-live="polite">
-          <strong>BR-DEMO-1048 · Commuter 28L V2</strong>
-          <p>Website · Sage Green</p>
-          <p>Source unknown in this example</p>
-          <p><strong id="queued-reason"></strong></p>
-          <span id="queued-status" class="role"></span>
-          <div class="actions"><button id="complete-return" type="button" class="btn secondary" hidden>Simulate completed return</button></div>
-        </div>
-        <p class="hint">A creator code marks a redemption. In the call, Growth estimated that about 40% of Shopify orders had a usable source.</p>
-        <div class="actions"><a href="#approach" class="btn secondary">View approach &amp; data request</a></div>
-      </aside>
-    </div>
-    <div class="stack">
-      <div class="panel">
-        <h3>Which creative still performs after returns?</h3>
-        <p class="body-muted">Synthetic examples from the same 200 delivered orders. Here, creative ID is matched on 80 of 200 deliveries. Exclude unknown sources from creative rankings and report them separately.</p>
-        <div class="overflow"><table class="table money-table">
-          <thead><tr><th scope="col">Source cohort</th><th scope="col">Delivered</th><th scope="col">Returned</th><th scope="col">Ad spend</th><th scope="col">Order value</th><th scope="col">Net sales</th><th scope="col">Gross ROAS</th><th scope="col">Net ROAS</th></tr></thead>
-          <tbody id="creative-rows"></tbody>
-        </table></div>
-        <p class="hint">Gross ROAS is matched order value ÷ matched spend. Net ROAS uses sales after refunds and excluding failed orders, divided by the same spend. Pickup and product costs belong in contribution. Sample Creative A leads on gross ROAS and Creative B leads after reconciliation.</p>
-        <details><summary>How we’d measure this in week one and later</summary>
-          <p class="body-muted">Start by comparing Shopify creator-code redemptions, including cohort size and completed returns. A redemption is a source signal. It does not establish which ad caused a purchase. Compare product, variant, sale period, and first/repeat mix.</p>
-          <p class="body-muted">For creative ROAS, request spend and tagged creative IDs, specify one reporting window, and reconcile actual refunds and failed orders. Show unmatched and ambiguous orders alongside the matched cohort.</p>
-          <p class="body-muted">After Finance validates the cost and return allowance, test <a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/value-optimization-for-profit/overview" target="_blank" rel="noopener noreferrer">Meta profit optimization</a> if eligible. Send an expected purchase-level profit value alongside purchase value in the real-time Purchase event. Keep actual refund reconciliation in Breltz’s reporting and validate the estimate against matured cohorts.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+      </details>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">Fictional client case study. Reported figures come from the discovery call. The sample order is synthetic.</div>
+  </footer>
+  <script>
+    const cases = {
+      fit: {
+        check: "Confirm the device and case dimensions, V2 spec and the claim the buyer saw. Measure the sleeve if similar complaints cluster by lot.",
+        action: "Product verifies the fit. Growth corrects any claim above the verified limit. CX records the specific reason."
+      },
+      compartment: {
+        check: "Confirm which compartment was tried and whether the device fits the built-in padded sleeve without forcing it.",
+        action: "CX offers a short compartment guide and keeps the return option available. Track whether the guide helped."
+      },
+      colour: {
+        check: "Compare the exact colourway and creative the shopper saw with a neutral-light reference for the shipped variant.",
+        action: "Growth corrects any misleading imagery. CX offers a colour swap if the buyer wants one."
+      }
+    };
+    const dataSection = document.getElementById("data");
+    const requestLines = Array.from(dataSection.querySelectorAll(".request-row"), (row, i) => {
+      const label = row.querySelector("strong").textContent;
+      const fields = row.querySelector("p").textContent;
+      return `${i + 1}. ${label}: ${fields}`;
+    });
+    const request = [
+      "Breltz first-week data request",
+      "",
+      dataSection.querySelector(".intro").textContent,
+      "",
+      ...requestLines,
+      "",
+      dataSection.querySelector(".request-meta").textContent
+    ].join("\n");
 
-  <section class="screen" id="approach" aria-labelledby="approach-heading" hidden>
-    <div class="page-head">
-      <p class="kicker">Follow-up to the discovery call</p>
-      <h2 id="approach-heading" tabindex="-1">How we’d start.</h2>
-      <p class="lead">Start with the Commuter 28L on the website and verify the current Myntra listing in parallel.</p>
-    </div>
-    <div class="brief">
-      <div class="panel">
-        <h3>What we’d do first</h3>
-        <div class="mini">
-          <div><strong>Verify the product promise</strong><p>Product measures the sleeve and tests sample devices. Growth aligns the carousel and product page to the verified spec. The marketplace owner checks the live Myntra listing for old photos and copy.</p></div>
-          <div><strong>Reconstruct the customer experience</strong><p>Compare what shoppers expected, what arrived, and what happened when they tried packing it. Link a small set of kept and returned orders to support notes and warehouse outcomes.</p></div>
-          <div><strong>Test and review together</strong><p>After correcting claims, test richer fit guidance against an accurate product page. Growth, CX, and Ops review completed return cohorts together and assign the next action.</p></div>
-        </div>
-      <p class="hint">First working session: reconcile one kept order and one returned order, confirm the return window, and agree who signs off on the product spec.</p>
-      </div>
-      <div class="panel">
-        <h3>Short data request</h3>
-        <p class="body-muted">Start with read-only exports for the same recent window, long enough for its return window to close. Include kept orders. Add February–April history if available to check the product and creative changes.</p>
-        <div class="overflow">
-          <table class="table">
-            <thead><tr><th scope="col">Source</th><th scope="col">Minimum fields or assets</th><th scope="col">What they answer</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Shopify orders</strong></td><td>Order and line IDs, SKU, variant, order date, payment type, paid and refunded amounts, coupon, source or creative ID if captured, and a pseudonymous customer key or first/repeat flag.</td><td>What sold, what was refunded, and which orders can be grouped by source or customer type?</td></tr>
-              <tr><td><strong>Unicommerce / returns sheet</strong></td><td>Order and line IDs or SKU, delivery date and outcome, return dates and status, reason, QC grade, and batch if tracked.</td><td>What arrived, what came back, and what was its condition?</td></tr>
-              <tr><td><strong>Freshdesk / CX</strong></td><td>Order ID where captured, ticket date, and de-identified excerpts for fit, capacity, and colour issues.</td><td>What was the customer actually trying to do?</td></tr>
-              <tr><td><strong>Product &amp; Growth</strong></td><td>Current V2 spec and tested device fit, representative creative IDs and active dates, and the current product page and Myntra listing.</td><td>What could a buyer reasonably expect before purchase?</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="hint">Join on order ID and line ID when available. Flag ambiguous lines and show match rates. Keep unmatched sources and reasons as unknown. Request daily ad spend by creative, actual fulfilment and reverse costs, SKU cost, and recovery value once Finance is ready to size contribution.</p>
-      </div>
-      <div class="panel">
-        <h3>What we’ll bring back after the first data review</h3>
-        <div class="mini">
-          <div><strong>A reliable baseline</strong><p>Delivered orders, completed returns and RTO in separate cohorts, with denominators, return windows and match rates. Show SKU, channel, variant, COD/prepaid and first/repeat cuts where there is coverage.</p></div>
-          <div><strong>A ranked list of causes</strong><p>Show how often reviewed reasons appear and which patterns remain uncertain. Distinguish verified claim conflicts, possible customer confusion and batch issues that need a physical check.</p></div>
-          <div><strong>A first pilot decision</strong><p>Bring one recommended test, its owner, the comparison groups, success criteria and the data needed to estimate contribution. Agree the next action together at the weekly review.</p></div>
-        </div>
-      </div>
-      <div class="panel">
-        <h3>How we’d judge the pilot</h3>
-        <p class="section-note">Correct factual claims for everyone, then randomly assign eligible website visitors to accurate product pages with or without the richer fit guidance. Use the same reason capture and review in both groups.</p>
-        <div class="mini">
-          <div><strong>Avoidable returns</strong><p>Reviewed avoidable completed returns per 100 eligible delivered orders. Agree the reason coding rules first, and report unknown reasons and all completed returns alongside the result.</p></div>
-          <div><strong>Contribution per placed order</strong><p>Reconciled net sales less net product cost, fulfilment, reverse costs and allocated acquisition spend, divided by eligible placed orders. Align with Finance and report contribution per visitor too.</p></div>
-          <div><strong>Guardrails</strong><p>Check purchase conversion, kept orders per 100 eligible visitors, return completion friction, support load and post-return CSAT. Track RTO separately and report it per dispatched order.</p></div>
-        </div>
-        <div class="pilot-summary">
-          <details><summary>How we’d handle confounding and sample size</summary>
-            <p class="body-muted">For the historical diagnosis, compare within V2, SKU, lot, channel and sale period where sample sizes allow. Overlay launch, copy and spend dates, and check comparable unchanged creatives. Use the March before/after cut as a lead. Check sleeve dimensions physically if lot-level fit issues cluster.</p>
-            <p class="body-muted">Sizing illustration for overall returns: 21.5% to 18% takes about 2,030 delivered orders per arm at 80% power and two-sided 5% significance with equal arms and independent orders. Re-estimate for the actual avoidable-return baseline, visitor assignment, repeat buyers and conversion before launch.</p>
-          </details>
-          <details><summary>Targets and economics</summary>
-            <p class="body-muted">CEO targets are below 12% website returns in two quarters and at least 18% contribution margin. Establish the baseline, use ~18% overall returns as a planning scenario for the first test, then widen the pilot only if outcomes and guardrails improve. The gap to Amazon’s 13–14% also reflects possible differences in the buyer and product mix.</p>
-            <p class="body-muted">Pickup-only scenario: a 1 percentage point improvement per 1,000 deliveries is 10 fewer returns. At ₹140–180 per paid pickup, that’s ₹1,400–1,800 if each avoided return would have needed one pickup. The call also cites QC and repacking and ~12% of returned units going to seconds at ~40% off. Request actual recovery and cost data before estimating margin impact.</p>
-          </details>
-          <details><summary>Trade-offs we’d make</summary>
-            <p class="body-muted">Keep the refund route easy and test an optional exchange. Free prepaid returns coincided with higher conversion, so compare conversion and contribution before changing policy. Operate COD confirmation as a separate RTO test because the ₹49 fee reportedly reduced both RTO and conversion. Resolve known product claims and validate the data before automating media bids.</p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-  <noscript><p class="callout warn">Enable JavaScript for the demo interactions.</p></noscript>
-</main>
-<footer class="foot"><div class="wrap foot-inner"><span>Breltz Commuter 28L · independent product assignment</span><span>Discovery figures are reported estimates. Sample orders and cohort counts are synthetic.</span></div></footer>
+    const reason = document.getElementById("reason");
+    reason.addEventListener("change", () => {
+      const example = cases[reason.value];
+      document.getElementById("example-check").textContent = example.check;
+      document.getElementById("example-action").textContent = example.action;
+    });
 
-<script>
-const get = id => document.getElementById(id);
-const screens = new Set(["case", "fit", "return", "review", "approach"]);
-const deliveredOrders = 200;
-const reasons = {
-  physical: { label: "Physical laptop fit", count: 16, action: "Product checks device fit and Growth aligns claim" },
-  compartment: { label: "Compartment confusion", count: 6, action: "CX improves compartment instructions" },
-  capacity: { label: "Packed capacity", count: 8, action: "Product adds a labelled packing example" },
-  color: { label: "Colour mismatch", count: 4, action: "Growth adds unfiltered colour references" },
-  other: { label: "Other or unknown", count: 10, action: "CX reviews notes and captures missing reasons" }
-};
-const checks = {
-  mac: { title: "Snug fit in the call, outside the official limit", body: "Ops reported that the 16-inch MacBook went in tightly and strained the zip. The official V2 limit is 15.6 inches. Confirm your device dimensions and case before buying.", warn: true },
-  smaller: { title: "Within the stated screen-size limit", body: "Check your laptop’s width, depth and thickness, including its case. This prototype has no verified sleeve dimensions for individual models.", warn: false },
-  other: { title: "Check exact dimensions", body: "Confirm your model and case dimensions with support before ordering. Screen size alone cannot establish fit.", warn: false }
-};
-const creativeCohorts = [
-  { label: "Demo creative A", delivered: 40, returned: 12, spend: 20000, orderValue: 100000, netSales: 68000 },
-  { label: "Demo creative B", delivered: 40, returned: 6, spend: 20000, orderValue: 80000, netSales: 72000 },
-  { label: "Unknown source", delivered: 120, returned: 26 }
-];
-const rupees = new Intl.NumberFormat("en-IN", {style: "currency", currency: "INR", maximumFractionDigits: 0});
-let feedback = null;
+    const copyStatus = document.getElementById("copy-status");
+    const fallback = document.getElementById("copy-fallback");
+    document.getElementById("copy-data").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(request);
+        copyStatus.textContent = "Checklist copied.";
+        fallback.hidden = true;
+      } catch {
+        fallback.value = request;
+        fallback.hidden = false;
+        fallback.focus();
+        fallback.select();
+        copyStatus.textContent = "Checklist selected. Use Copy to take it.";
+      }
+    });
 
-function route(focusHeading) {
-  const requested = location.hash.slice(1);
-  const current = screens.has(requested) ? requested : "case";
-  for (const id of screens) {
-    const panel = get(id);
-    panel.hidden = id !== current;
-    panel.classList.toggle("enter", id === current);
-  }
-  document.querySelectorAll("nav a").forEach(link => {
-    if (link.hash === "#" + current) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
-  });
-  if (focusHeading) {
-    get(current + "-heading").focus({preventScroll: true});
-    window.scrollTo({top: 0, behavior: "instant"});
-  }
-}
-
-function renderReview() {
-  const completedReason = feedback?.status === "Completed" ? feedback.reason : null;
-  let completed = 0;
-  const tableRows = Object.entries(reasons).map(([id, reason]) => {
-    const count = reason.count + Number(completedReason === id);
-    completed += count;
-    const row = document.createElement("tr");
-    const label = document.createElement("td");
-    const number = document.createElement("td");
-    const action = document.createElement("td");
-    label.textContent = reason.label;
-    number.className = "num";
-    number.textContent = count;
-    action.textContent = reason.action;
-    row.append(label, number, action);
-    return row;
-  });
-  get("reason-rows").replaceChildren(...tableRows);
-  get("delivered-metric").textContent = deliveredOrders;
-  get("returned-metric").textContent = completed;
-  get("rate-metric").textContent = (completed / deliveredOrders * 100).toFixed(1) + "%";
-  const creativeRows = creativeCohorts.map(cohort => {
-    const hasSpend = typeof cohort.spend === "number";
-    const values = [
-      cohort.label,
-      cohort.delivered,
-      cohort.returned + Number(!hasSpend && Boolean(completedReason)),
-      hasSpend ? rupees.format(cohort.spend) : "—",
-      hasSpend ? rupees.format(cohort.orderValue) : "—",
-      hasSpend ? rupees.format(cohort.netSales) : "—",
-      hasSpend ? (cohort.orderValue / cohort.spend).toFixed(1) + "×" : "—",
-      hasSpend ? (cohort.netSales / cohort.spend).toFixed(1) + "×" : "—"
-    ];
-    const row = document.createElement("tr");
-    for (const value of values) {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.append(cell);
+    function openLinkedExample() {
+      if (["#fit", "#return", "#review"].includes(location.hash)) {
+        document.getElementById("example-panel").open = true;
+      }
     }
-    return row;
-  });
-  get("creative-rows").replaceChildren(...creativeRows);
-  get("empty-queue").hidden = Boolean(feedback);
-  get("queue").hidden = !feedback;
-  get("complete-return").hidden = feedback?.status !== "Requested";
-  if (feedback) {
-    get("queued-reason").textContent = reasons[feedback.reason].label;
-    get("queued-status").textContent = feedback.status;
-  }
-}
-
-function selectedReason() {
-  return new FormData(get("return-form")).get("reason");
-}
-
-get("claim-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const overstated = get("claim-copy").value === "old";
-  const approved = get("claim-product").checked;
-  const result = get("claim-result");
-  result.hidden = false;
-  result.classList.toggle("warn", overstated || !approved);
-  if (overstated) {
-    result.textContent = "Hold this ad. 16 inches exceeds the official V2 limit of 15.6 inches. Correct the copy and check the footage against the spec.";
-  } else if (!approved) {
-    result.textContent = "Awaiting Product sign-off. Verify the product version and the device shown in the creative.";
-  } else {
-    result.textContent = "Ready for Growth review. The copy matches the official limit and Product has checked this version in the demo.";
-  }
-});
-get("claim-form").addEventListener("change", () => { get("claim-result").hidden = true; });
-
-get("fit-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const match = checks[get("device").value];
-  if (!match) return;
-  get("fit-result").hidden = false;
-  get("fit-result").classList.toggle("warn", match.warn);
-  get("fit-result-title").textContent = match.title;
-  get("fit-result-body").textContent = match.body;
-});
-get("device").addEventListener("change", () => { get("fit-result").hidden = true; });
-
-get("return-form").addEventListener("change", () => {
-  const reason = selectedReason();
-  get("compartment-guide").hidden = reason !== "compartment";
-  get("exchange-offer").hidden = reason !== "color";
-  get("return-error").hidden = true;
-});
-
-get("return-form").addEventListener("submit", event => {
-  event.preventDefault();
-  const reason = selectedReason();
-  if (!reason) {
-    get("return-error").hidden = false;
-    return;
-  }
-  if (feedback?.status === "Requested" || feedback?.status === "Completed") return;
-  feedback = { reason, status: "Requested" };
-  get("return-outcome-heading").textContent = "Demo request recorded";
-  get("return-outcome").textContent = "You can see the reason on the team’s review screen. The completed return rate is unchanged.";
-  get("return-submit").disabled = true;
-  get("return-reasons").disabled = true;
-  get("guide-helped").disabled = true;
-  get("exchange-preferred").disabled = true;
-  renderReview();
-});
-
-get("guide-helped").addEventListener("click", () => {
-  if (selectedReason() !== "compartment") return;
-  feedback = { reason: "compartment", status: "Guide helped" };
-  get("return-outcome-heading").textContent = "Guide feedback recorded";
-  get("return-outcome").textContent = "The team sees that the guide helped. You can still continue with a return.";
-  renderReview();
-});
-
-get("exchange-preferred").addEventListener("click", () => {
-  if (selectedReason() !== "color") return;
-  feedback = { reason: "color", status: "Exchange preferred" };
-  get("return-outcome-heading").textContent = "Exchange preference recorded";
-  get("return-outcome").textContent = "The team sees that you’d consider a swap. You can still continue with a return.";
-  renderReview();
-});
-
-get("complete-return").addEventListener("click", () => {
-  if (feedback?.status !== "Requested") return;
-  feedback.status = "Completed";
-  renderReview();
-  get("queue").setAttribute("tabindex", "-1");
-  get("queue").focus();
-  get("return-outcome-heading").textContent = "Demo return completed";
-  get("return-outcome").textContent = "Team review now includes this return in the completed rate.";
-});
-
-get("reset").addEventListener("click", () => {
-  feedback = null;
-  get("claim-form").reset();
-  get("claim-result").hidden = true;
-  get("fit-form").reset();
-  get("return-form").reset();
-  get("fit-result").hidden = true;
-  get("compartment-guide").hidden = true;
-  get("exchange-offer").hidden = true;
-  get("return-error").hidden = true;
-  get("return-submit").disabled = false;
-  get("return-reasons").disabled = false;
-  get("guide-helped").disabled = false;
-  get("exchange-preferred").disabled = false;
-  get("return-outcome-heading").textContent = "What Breltz sees";
-  get("return-outcome").textContent = "Your specific reason will appear in Team review, tied to this sample order.";
-  renderReview();
-  if (location.hash === "#case" || !location.hash) route(true);
-  else location.hash = "case";
-});
-window.addEventListener("hashchange", () => route(true));
-route(false);
-renderReview();
-</script>
+    window.addEventListener("hashchange", openLinkedExample);
+    openLinkedExample();
+  </script>
 </body>
 </html>

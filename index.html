@@ -360,14 +360,13 @@ get("claim-form").onsubmit = event => {
   event.preventDefault();
   const sizes = numbers(claim.value, inches);
   const capacities = numbers(claim.value, litres);
-  const issues = [];
-  if (sizes.some(size => size > 15.6)) issues.push("Above the 15.6-inch fit limit.");
-  if (capacities.some(capacity => capacity !== 28)) issues.push("Current capacity is 28L.");
-  const flagged = issues.length > 0;
+  const fitMismatch = sizes.some(size => size > 15.6);
+  const capacityMismatch = capacities.some(capacity => capacity !== 28);
+  const flagged = fitMismatch || capacityMismatch;
   const checked = sizes.length + capacities.length > 0;
-  get("claim-result").dataset.flag = String(flagged);
-  get("claim-result").textContent = flagged ? issues.join(" ")
-    : checked ? "The sizes in this ad match the spec." : "No size claim found. Ask Product to review.";
+  get("claim-result").dataset.flag = String(capacityMismatch);
+  get("claim-result").textContent = capacityMismatch ? "Current capacity is 28L."
+    : fitMismatch ? "" : checked ? "The sizes in this ad match the spec." : "No size claim found. Ask Product to review.";
   const listing = get("listing-claim");
   listing.hidden = !flagged;
   listing.textContent = flagged ? "28L. Fits laptops up to 15.6 inches." : "";

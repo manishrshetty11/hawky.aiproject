@@ -95,34 +95,28 @@ details p,details li { margin:6px 0 9px; max-width:83ch; color:var(--muted); fon
 .tabs button { min-height:51px; border:0; border-radius:0; background:var(--page); color:var(--muted); padding:5px; font-weight:700; }
 .tabs button[aria-selected=true] { background:var(--card); color:var(--accent); box-shadow:inset 0 -3px var(--accent); }
 .tabs button:focus-visible,.panel:focus-visible { outline-offset:-4px; }
-.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:12px; }
-.mock { border:1px solid var(--line); border-radius:8px; padding:12px; min-width:0; }
-.mock .top { margin-bottom:7px; }
-.mock form { display:grid; grid-template-columns:1fr auto; gap:7px; }
 .result { margin-top:7px; color:var(--muted); font-size:13px; }
 .result:empty { display:none; }
+.demo-ad { display:grid; grid-template-columns:1.15fr .85fr; gap:18px 28px; }
+.demo-spec { margin:3px 0 8px; }
+.demo-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px; }
+.shopper-fit .fit { margin-top:8px; }
+#listing-claim { font-weight:700; }
+.demo-return { max-width:560px; }
+.demo-return .top { margin-bottom:8px; }
+.demo-return select { margin-top:4px; }
+.return-colours { max-width:240px; margin-top:9px; }
+.return-colours .swatches { margin-top:3px; }
 .result[data-flag=true] { border-left:3px solid var(--accent); padding-left:8px; color:var(--ink); font-weight:700; }
 .actions,.switch { display:flex; gap:7px; flex-wrap:wrap; }
 .actions { margin-top:8px; }
-.actions button,.mock button,.switch button { font-size:13px; }
+.actions button,.switch button { font-size:13px; }
 .fit { display:grid; grid-template-columns:1fr 1fr; align-items:end; gap:9px; }
 .fit label { font-size:13px; font-weight:700; }
 .fit select { margin-top:3px; }
 .fit .note { display:grid; align-items:center; min-height:44px; margin:0; }
-.swatches { display:grid; grid-template-columns:minmax(65px,1fr) repeat(2,1fr); gap:4px 8px; align-items:center; margin-top:8px; font-size:12px; }
+.swatches { display:grid; grid-template-columns:repeat(2,1fr); gap:4px 8px; align-items:center; margin-top:8px; font-size:12px; }
 .swatch { height:15px; border-radius:4px; border:1px solid var(--line); background:var(--swatch); }
-.clip { margin-top:8px; padding:8px; border:1px solid var(--line); border-radius:7px; font-size:13px; }
-.frame { width:134px; height:85px; position:relative; margin:6px auto; }
-.sleeve { position:absolute; inset:21px 9px 0; border:2px solid var(--accent); border-radius:9px 9px 2px 2px; background:var(--soft); }
-.device { position:absolute; inset:3px 28px 26px; border:2px solid var(--ink); border-radius:4px; background:var(--card); transition:transform .25s,opacity .2s; }
-.frame[data-frame="0"] .device { opacity:0; }
-.frame[data-frame="2"] .device,.frame[data-frame="3"] .device { transform:translateY(20px); }
-.frame[data-frame="3"] .sleeve { border-top-width:5px; }
-.size { display:flex; gap:12px; align-items:center; }
-.person { position:relative; width:46px; height:90px; flex:none; background:linear-gradient(transparent 23%,var(--track) 23% 83%,transparent 83%); border-radius:23px; }
-.person::before,.person::after { position:absolute; content:""; }
-.person::before { inset:0 13px auto; height:20px; border-radius:50%; background:var(--track); }
-.person::after { inset:30px 5px auto; height:38px; border:2px solid var(--accent); background:var(--soft); border-radius:8px; }
 .ads { width:100%; border-collapse:collapse; text-align:left; margin-top:6px; font-size:13px; }
 .ads th,.ads td { border-bottom:1px solid var(--line); padding:7px 4px; }
 .ads th[scope=col] { color:var(--muted); }
@@ -137,7 +131,7 @@ details p,details li { margin:6px 0 9px; max-width:83ch; color:var(--muted); fon
 .targets dd { font-size:15px; }
 footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px; font-size:12px; color:var(--muted); }
 @media(max-width:750px) {
-  .hero,.pair { grid-template-columns:1fr; }
+  .hero,.demo-ad { grid-template-columns:1fr; }
   .hero { padding-top:30px; }
   h1 { max-width:15ch; }
 }
@@ -148,7 +142,7 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
   .causes h3,.causes summary,.signals dd,.tabs button,.ads,.ads .ratio { font-size:11px; }
   .causes:has(details[open]) { grid-template-columns:1fr; }
   .causes:has(details[open]) article { padding:9px 11px; }
-  .next,.mock form { grid-template-columns:1fr; }
+  .next,.demo-form { grid-template-columns:1fr; }
   .next .cta { justify-self:start; }
   .ads td:nth-child(2) { width:22%; }
 }
@@ -220,62 +214,48 @@ footer { margin-top:30px; border-top:1px solid var(--line); padding:12px 0 22px;
     <button type="button" id="tab-growth" role="tab" aria-controls="growth" aria-selected="false" tabindex="-1">Review ad sales</button>
   </div>
   <div class="panel" id="promise" role="tabpanel" aria-labelledby="tab-promise" tabindex="0">
-    <div class="pair">
-      <article class="mock">
-        <div class="top"><h3>Ad claim</h3><span class="meta">Commuter 28L</span></div>
-        <form id="claim-form"><label class="sr" for="claim">Draft ad claim</label><input id="claim" value="Fits up to 16-inch laptops" maxlength="160" required><button class="cta" type="submit">Check claim</button></form>
+    <div class="demo-ad">
+      <div>
+        <h3>Check the Commuter 28L ad</h3>
+        <p class="meta demo-spec">Bag spec · up to 15.6-inch laptops</p>
+        <form id="claim-form" class="demo-form">
+          <label class="sr" for="claim">Ad wording</label>
+          <input id="claim" value="Fits up to 16-inch laptops" maxlength="160" required>
+          <button class="cta" type="submit">Check wording</button>
+        </form>
         <p class="result" id="claim-result" role="status"></p>
-        <div class="actions" id="fix-row" hidden><button type="button" id="fix-claim">Use verified spec</button></div>
-      </article>
-      <article class="mock">
-        <div class="top"><h3>Listing preview</h3><span class="meta">Illustrative</span></div>
-        <p class="meta" id="listing-claim" role="status">Official fit · 15.6″</p>
-        <div class="fit"><label for="laptop">Laptop size<select id="laptop"><option value="13">13″</option><option value="14">14″</option><option value="15.6" selected>15.6″</option><option value="16">16″</option></select></label><p class="note" id="fit-result" role="status">Official limit.</p></div>
-        <div class="swatches" aria-label="Illustrative colour swatches">
-          <span></span><span>Studio</span><span>Daylight</span>
-          <span>Black</span><i class="swatch" style="--swatch:#282a2a"></i><i class="swatch" style="--swatch:#3b3e3c"></i>
-          <span>Sage</span><i class="swatch" style="--swatch:#8d9b79"></i><i class="swatch" style="--swatch:#92958a"></i>
-          <span>Dusty Rose</span><i class="swatch" style="--swatch:#b68a92"></i><i class="swatch" style="--swatch:#a0877c"></i>
-        </div>
-      </article>
+      </div>
+      <div class="shopper-fit">
+        <h3>What the buyer sees</h3>
+        <p class="result" id="listing-claim" role="status" hidden></p>
+        <div class="fit"><label for="laptop">Laptop size
+          <select id="laptop"><option value="13">13″</option><option value="14">14″</option><option value="15.6" selected>15.6″</option><option value="16">16″</option></select>
+        </label><p class="note" id="fit-result" role="status">Official limit.</p></div>
+      </div>
     </div>
     <details><summary>Show evidence</summary>
       <ul class="evidence-points">
         <li><strong>One spec for both listings.</strong> Have Product check the website and Myntra against the same spec. Raise a Myntra catalogue ticket.</li>
-        <li><strong>Show the bag in use.</strong> Replace the demo swatches with unfiltered studio and indoor daylight photos. Add a verified photo of the bag on a person.</li>
+        <li><strong>Show the bag in use.</strong> Show unfiltered studio and indoor daylight photos. Add a verified photo of the bag on a person.</li>
         <li><strong>Check the laptop model.</strong> Confirm its width, depth and thickness before publishing a fit claim. The screen size alone can’t confirm fit.</li>
       </ul>
     </details>
   </div>
   <div class="panel" id="return" role="tabpanel" aria-labelledby="tab-return" tabindex="0" hidden>
-    <div class="pair">
-      <article class="mock">
-        <div class="top"><h3>Return a bag</h3><span class="meta">Illustrative · BR-1051 / Sage</span></div>
-        <label for="reason">Why are you returning it?</label>
-        <select id="reason"><option value="">Choose a reason</option><option value="fit">Laptop doesn’t fit properly</option><option value="size">Smaller than expected</option><option value="colour">Colour looks different</option><option value="two">Ordered two, keeping one</option><option value="damage">Damaged or wrong item</option><option value="other">Something else</option></select>
-        <p class="note" id="offer" hidden></p>
-        <div class="actions">
-          <button type="button" id="packing" hidden>Packing guide</button>
-          <button type="button" id="size-picture" hidden>See size guide</button>
-          <button type="button" id="colour-picture" hidden>Compare colours</button>
-          <button type="button" class="cta" id="exchange" hidden>Choose exchange</button>
-          <button type="button" id="refund">Continue to refund</button>
-        </div>
-        <div class="clip" id="packing-clip" hidden>
-          <h3>Illustrative · 40-second guide</h3>
-          <div class="frame" id="packing-frame" aria-hidden="true" data-frame="0"><i class="sleeve"></i><i class="device"></i></div>
-          <p id="packing-step" role="status"></p>
-          <div class="actions"><button type="button" id="clip-play">Play</button><button type="button" id="clip-next">Next step</button><button type="button" id="clip-close">Close guide</button></div>
-        </div>
-        <figure class="clip size" id="size-result" hidden><i class="person" aria-hidden="true"></i><figcaption>Illustrative scale guide. Check verified dimensions before swapping.</figcaption></figure>
-        <figure class="clip" id="colour-result" hidden><figcaption>Illustrative · Sage in two lights</figcaption><div class="swatches"><span>Sage</span><span>Studio</span><span>Daylight</span><span></span><i class="swatch" style="--swatch:#8d9b79"></i><i class="swatch" style="--swatch:#92958a"></i></div></figure>
-        <p class="result" id="return-status" role="status"></p>
-      </article>
-      <article class="mock">
-        <div class="top"><h3>Orders to follow up on</h3><span class="meta">Illustrative</span></div>
-        <label class="sr" for="nudge-order">Order needing follow-up</label><select id="nudge-order"><option value="fit">BR-1052 · Fit question</option><option value="cod">BR-1053 · Cash on delivery</option></select>
-        <div class="actions"><button type="button" id="nudge">Preview WhatsApp</button></div><p class="note" id="nudge-message" role="status" hidden></p>
-      </article>
+    <div class="demo-return">
+      <div class="top"><h3>Return a Sage Commuter</h3><span class="meta">Sample order</span></div>
+      <label for="reason">Why are you returning it?</label>
+      <select id="reason"><option value="">Choose a reason</option><option value="fit">Laptop doesn’t fit</option><option value="size">Smaller than expected</option><option value="colour">Colour looks different</option><option value="two">Ordered two, keeping one</option><option value="damage">Damaged or wrong item</option><option value="other">Something else</option></select>
+      <p class="result" id="offer" role="status" hidden></p>
+      <figure id="colour-result" class="return-colours" hidden>
+        <figcaption class="meta">Illustrative Sage swatches</figcaption>
+        <div class="swatches"><span>Studio</span><span>Daylight</span><i class="swatch" style="--swatch:#8d9b79"></i><i class="swatch" style="--swatch:#92958a"></i></div>
+      </figure>
+      <div class="actions">
+        <button type="button" class="cta" id="exchange" hidden>Choose exchange</button>
+        <button type="button" id="refund">Continue to refund</button>
+      </div>
+      <p class="result" id="return-status" role="status"></p>
     </div>
     <details id="join"><summary>Show evidence</summary>
       <ul class="evidence-points">
@@ -358,7 +338,6 @@ function selectTab(active, focus = false) {
     tab.tabIndex = selected ? 0 : -1;
     get(tab.getAttribute("aria-controls")).hidden = !selected;
   }
-  if (active.id !== "tab-return") pauseGuide();
   if (focus) active.focus();
 }
 tabs.forEach((tab, i) => {
@@ -372,7 +351,6 @@ tabs.forEach((tab, i) => {
 });
 
 const claim = get("claim");
-const fitLimit = "Official fit · 15.6″";
 const inches = /(\d+(?:[.,]\d+)?)\s*(?:[-–—]\s*)?(?:inch(?:es)?\b|in\b|["”″])/gi;
 const litres = /(\d+(?:[.,]\d+)?)\s*(?:[-–—]\s*)?(?:l\b|lit(?:re|er)s?\b)/gi;
 function numbers(text, unit) {
@@ -388,20 +366,15 @@ get("claim-form").onsubmit = event => {
   const flagged = issues.length > 0;
   const checked = sizes.length + capacities.length > 0;
   get("claim-result").dataset.flag = String(flagged);
-  get("claim-result").textContent = flagged ? issues.join(" ") + " Fix before launch."
-    : checked ? "The size claim passes. Product still needs to check the ad." : "No size claim found. Ask Product to review.";
-  get("fix-row").hidden = !flagged;
-  get("listing-claim").textContent = checked && !flagged ? claim.value.trim() : fitLimit;
+  get("claim-result").textContent = flagged ? issues.join(" ")
+    : checked ? "The sizes in this ad match the spec." : "No size claim found. Ask Product to review.";
+  const listing = get("listing-claim");
+  listing.hidden = !flagged;
+  listing.textContent = flagged ? "28L. Fits laptops up to 15.6 inches." : "";
 };
 claim.oninput = () => {
   get("claim-result").textContent = "";
-  get("fix-row").hidden = true;
-  get("listing-claim").textContent = fitLimit;
-};
-get("fix-claim").onclick = () => {
-  claim.value = "28L. Fits up to 15.6-inch laptops.";
-  get("claim-form").requestSubmit();
-  claim.focus();
+  get("listing-claim").hidden = true;
 };
 const fit = {
   "13":"Room to spare. Check your model.",
@@ -412,9 +385,9 @@ const fit = {
 get("laptop").onchange = event => { get("fit-result").textContent = fit[event.target.value]; };
 
 const options = {
-  fit:{text:"Try the padded sleeve or swap for a roomier bag.", guide:"packing", choice:"Exchange"},
-  size:{text:"See the scale guide or swap for a larger bag.", guide:"size-picture", choice:"Exchange"},
-  colour:{text:"Compare Sage in two lights or choose a free colour swap.", guide:"colour-picture", choice:"Colour swap"},
+  fit:{text:"Try the padded sleeve at the back, or swap for a roomier bag.", choice:"Exchange"},
+  size:{text:"You can swap for a larger bag.", choice:"Exchange"},
+  colour:{text:"You can swap for another colour.", choice:"Colour swap"},
   two:{text:"Keep Black. We’ll collect only the Sage bag."},
   damage:{text:"Go straight to a replacement or refund.", choice:"Replacement"},
   other:{text:"Continue to refund."}
@@ -433,87 +406,14 @@ reason.onchange = () => {
   const option = options[reason.value];
   get("offer").hidden = !option;
   get("offer").textContent = option?.text || "";
-  for (const id of ["packing","size-picture","colour-picture"]) get(id).hidden = id !== option?.guide;
-  for (const id of ["packing-clip","size-result","colour-result"]) get(id).hidden = true;
+  get("colour-result").hidden = reason.value !== "colour";
   exchange.hidden = !option?.choice;
   exchange.textContent = "Choose " + (option?.choice || "exchange").toLowerCase();
   refund.classList.toggle("cta", exchange.hidden);
-  pauseGuide();
   recordReturn(null);
 };
 exchange.onclick = () => recordReturn(options[reason.value].choice);
 refund.onclick = () => recordReturn("Refund");
-for (const [button, target] of [["size-picture","size-result"],["colour-picture","colour-result"]]) {
-  get(button).onclick = () => { get(target).hidden = !get(target).hidden; };
-}
-
-const steps = [
-  "Find the padded sleeve against the back panel.",
-  "Line up the laptop with the sleeve.",
-  "Slide it down and leave room for the zip.",
-  "Close gently. Stop if the zip strains."
-];
-let frame = 0;
-let timer;
-let ended = false;
-function renderFrame() {
-  get("packing-frame").dataset.frame = String(frame);
-  get("packing-step").textContent = steps[frame];
-}
-function pauseGuide() {
-  clearInterval(timer);
-  timer = undefined;
-  get("clip-play").textContent = ended ? "Replay" : "Play";
-}
-get("packing").onclick = () => {
-  get("packing-clip").hidden = false;
-  frame = 0;
-  ended = false;
-  pauseGuide();
-  renderFrame();
-  get("clip-play").focus();
-};
-get("clip-play").onclick = () => {
-  if (timer !== undefined) {
-    pauseGuide();
-    return;
-  }
-  if (ended) {
-    frame = 0;
-    ended = false;
-    renderFrame();
-  }
-  get("clip-play").textContent = "Pause";
-  timer = setInterval(() => {
-    if (frame === steps.length - 1) {
-      ended = true;
-      pauseGuide();
-      return;
-    }
-    frame++;
-    renderFrame();
-  }, 10000);
-};
-get("clip-next").onclick = () => {
-  ended = false;
-  pauseGuide();
-  frame = (frame + 1) % steps.length;
-  renderFrame();
-};
-get("clip-close").onclick = () => {
-  pauseGuide();
-  get("packing-clip").hidden = true;
-  get("packing").focus();
-};
-const messages = {
-  fit:"Hi! You asked about fit. What laptop model do you use? We can check before we ship.",
-  cod:"Hi! Will someone be available to receive your cash-on-delivery order? Let us know before we ship."
-};
-get("nudge").onclick = () => {
-  get("nudge-message").hidden = false;
-  get("nudge-message").textContent = messages[get("nudge-order").value];
-};
-get("nudge-order").onchange = () => { get("nudge-message").hidden = true; };
 
 const campaigns = [
   {name:"Riya · Commuter", booked:100000, refunds:32000, spend:20000, pickups:14, costs:45000},

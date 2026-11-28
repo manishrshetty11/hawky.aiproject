@@ -14,14 +14,17 @@
 @media(max-width:840px){.wrap{padding-left:20px;padding-right:20px}.top-inner{padding-top:13px;padding-bottom:12px;min-height:auto;gap:8px}.top-inner nav{order:3;width:100%}.hero{gap:22px}.evidence{gap:7px}.evidence div{padding:10px}.input-row{flex-wrap:wrap}.fit-box .btn{flex:0 0 auto}.mini{grid-template-columns:1fr}}
 @media(max-width:610px){.wrap{padding-left:16px;padding-right:16px}.hero,.grid,.evidence{grid-template-columns:1fr}.hero>div{grid-row:1}.hero{gap:18px}.product img{aspect-ratio:1.34;object-position:center 48%}nav{gap:4px}nav a{font-size:12px;padding:8px 9px}.context{align-items:flex-start;font-size:11px;padding-top:17px}.case{letter-spacing:.04em}.evidence{grid-template-columns:1fr 1fr}.evidence div:last-child{grid-column:1/-1}.ledger .evidence{grid-template-columns:repeat(3,1fr)}.ledger .evidence div:last-child{grid-column:auto}.ledger .evidence strong{font-size:20px}.ledger .evidence p{font-size:11px}.lead{font-size:15px}.page-head{margin-bottom:17px}.table td,.table th{padding-right:6px}.screen{padding-bottom:30px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.case-hero{background:var(--forest-dark);color:#fffefa;border-radius:var(--radius);padding:clamp(25px,5vw,56px);display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:end}.case-hero h1{font-size:clamp(37px,5.5vw,70px);max-width:16ch}.case-hero .kicker,.case-hero .lead{color:#d8e6d6}.case-hero .btn{background:#fffefa;color:var(--forest-dark);border-color:#fffefa}.case-hero .btn:hover{background:#e3eddf}.case-hero .link{color:#e8f2e4}.hero-proof{padding:18px;border:1px solid #63877a;border-radius:14px;background:#23483c}.hero-proof dt{color:#e0e9de;font-size:12px}.hero-proof dd{margin:0 0 7px;font-size:23px;font-weight:700}.hero-proof dd:last-child{margin-bottom:0}.stack{display:grid;gap:16px;margin-top:17px}.section-note{color:var(--muted);margin:6px 0;font-size:13px}.source-time{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:4px;white-space:nowrap}.order-branch{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:13px}.branch{background:var(--sage);border-radius:12px;padding:16px}.branch h4{margin:0 0 5px;font-size:15px}.branch p{margin:0;font-size:13px;color:var(--muted)}.rates{margin:9px 0 0;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.rates span{display:flex;flex-direction:column}.rates strong{font-size:19px}.decision-table td:first-child{min-width:135px}.decision-table td:nth-child(2){min-width:210px}.decision-table td:nth-child(3){min-width:180px}.subhead{margin-top:17px!important}.panel summary{color:var(--forest);font-weight:750;cursor:pointer}.panel details+details{margin-top:12px}.inline-label{display:block;margin:13px 0 7px;font-weight:750;font-size:13px}.check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:13px}.check input{accent-color:var(--forest);flex:0 0 auto;margin-top:4px}.touchpoints{display:grid;gap:11px}.touchpoints details{margin:0!important;padding:10px;border:1px solid var(--line);border-radius:9px}.touchpoints details p{margin:7px 0 0;font-size:13px}.money-table td,.money-table th{white-space:nowrap}.money-table td:first-child{white-space:normal;min-width:128px}.money-table td:last-child{font-weight:700}.pilot-summary{margin-top:13px}.inline-facts{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px;margin-top:9px;font-size:13px}
+@media(max-width:670px){.case-hero,.order-branch{grid-template-columns:1fr;gap:14px}.hero-proof{margin:0}.case-hero .lead{font-size:15px}.branch{padding:13px}.decision-table td:first-child{min-width:120px}.stack{gap:12px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="wordmark" href="#fit"><span aria-hidden="true">B</span>breltz.</a>
+    <a class="wordmark" href="#case"><span aria-hidden="true">B</span>breltz.</a>
     <nav aria-label="Prototype">
-      <a href="#fit" aria-current="page">Fit check</a>
+      <a href="#case" aria-current="page">Case overview</a>
+      <a href="#fit">Fit check</a>
       <a href="#return">Return request</a>
       <a href="#review">Team review</a>
       <a href="#approach">Approach &amp; data</a>
@@ -32,12 +35,76 @@
 <main class="wrap">
   <div class="context"><span class="case">Product case study · Manish R Shetty</span><span>Fictional client · interactive demo</span></div>
 
-  <section class="screen" id="fit" aria-labelledby="fit-heading">
+  <section class="screen" id="case" aria-labelledby="case-heading">
+    <div class="case-hero">
+      <div>
+        <p class="kicker">Discovery follow-up · Breltz</p>
+        <h1 id="case-heading" tabindex="-1">Why are orders coming back?</h1>
+        <p class="lead">Breltz reports about 30% coming back to the warehouse. Some never reached the customer. Others reveal a gap between what a buyer expected and the bag they received.</p>
+        <div class="actions"><a class="btn" href="#approach">Read the pilot plan</a><a class="link" href="#fit">Try the shopper demo →</a></div>
+      </div>
+      <dl class="hero-proof">
+        <dt>Website customer returns</dt><dd>21–22%</dd>
+        <dt>Website target in two quarters</dt><dd>Below 12%</dd>
+        <dt>Contribution margin, current → target</dt><dd>~9% → ≥18%</dd>
+      </dl>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <h3>Two types of orders return to the warehouse</h3>
+        <p class="section-note">The reported ~30% combines both. The call does not give matching counts, denominators or windows for reconciling that figure.</p>
+        <div class="order-branch">
+          <div class="branch"><h4>Never delivered · RTO</h4><p>Ops estimated 17–18% of COD orders became RTO. COD is ~35% of website orders. Refusal and failed contact need a delivery intervention.</p><span class="source-time">Ops · 02:25–02:52</span></div>
+          <div class="branch"><h4>Delivered · customer returns</h4><div class="rates"><span><strong>21–22%</strong>Website</span><span><strong>31%</strong>Myntra</span><span><strong>13–14%</strong>Amazon</span></div><span class="source-time">Ops · 02:52–03:05</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>What could be driving returns after delivery?</h3>
+        <p class="body-muted">Start with facts the team can verify and correct. Test how common the other explanations are using order outcomes and customer accounts.</p>
+        <div class="overflow"><table class="table decision-table">
+          <thead><tr><th scope="col">Possible cause</th><th scope="col">Evidence from the call</th><th scope="col">What we’d do</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Laptop fit and scale</strong></td><td>Carousel says 16″. Ops confirms 15.6″ as the V2 limit. A creator demo shows a packed bag without a verified device model.<span class="source-time">Growth, Ops and CX · 09:53–10:50</span></td><td><strong>Start here.</strong> Correct the claim at the ad, then improve fit guidance and verify device dimensions.</td></tr>
+            <tr><td><strong>Colour in creator reels</strong></td><td>CX hears that Sage reads greyer and Dusty Rose browner in person. Growth describes filters and warm lighting in creator content.<span class="source-time">CX and Growth · 11:06–11:33</span></td><td>Check creative against neutral-light references for the actual colourway. Measure colour-related returns.</td></tr>
+            <tr><td><strong>Old Myntra listing</strong></td><td>CX saw old sleeve photos and suspected a 30L title. Growth says Amazon was updated.<span class="source-time">CX and Growth · 12:41–13:11</span></td><td><strong>Verify now.</strong> Marketplace owner checks the live page, corrects it if needed, then verifies publication.</td></tr>
+            <tr><td><strong>Ordering two colours</strong></td><td>CX sees some sale buyers order two colours and return one. Conversion reportedly rose after free prepaid returns. The effect on returns was not isolated.<span class="source-time">CX, CEO and Ops · 11:50–12:24</span></td><td>Measure same-SKU, different-colour baskets and partial returns. Test an optional exchange when it suits the customer.</td></tr>
+            <tr><td><strong>V2, production and timing</strong></td><td>V2 launched in February, the claim changed in March and ads scaled from April. Production partly moved to Ludhiana. ~75–80% of Commuter returns graded A.<span class="source-time">CEO, Growth and Ops · 04:11–04:44, 06:37–06:56, 10:22</span></td><td>Measure sample sleeves across lots. Grade A records condition. Compare fit reasons per delivered unit by lot and version.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="hint">Reason capture is part of the pilot. CX said more than half choose a generic reason. Start with claim accuracy, version accuracy and better reason capture because each can be checked promptly and has a clear owner. · 05:14–05:51</p>
+      </div>
+      <div class="grid">
+        <form class="panel" id="claim-form">
+          <h3>Check the claim before the ad goes live</h3>
+          <p class="body-muted">Try the V2 carousel example. Product owns the spec. Growth owns the creative and its release.</p>
+          <label class="inline-label" for="claim-copy">Laptop fit copy in this ad</label>
+          <select id="claim-copy">
+            <option value="old">Fits up to 16-inch laptops</option>
+            <option value="verified">Official fit up to 15.6 inches</option>
+          </select>
+          <label class="check"><input type="checkbox" id="claim-product"> Product checked this SKU and version</label>
+          <div class="actions"><button class="btn">Check claim for release</button></div>
+          <div id="claim-result" class="callout" role="status" hidden></div>
+          <p class="hint">Currently the agency proposes copy and Growth approves in WhatsApp. Product generally doesn’t review the claims. · 16:19–16:35</p>
+        </form>
+        <div class="panel">
+          <h3>Put the guidance where customers decide</h3>
+          <div class="touchpoints">
+            <details open><summary>Ad or creator Reel</summary><p>Use the verified claim in the creative itself. Label the device used in a packing demo, and include a neutral-light colour reference.</p></details>
+            <details><summary>Assisted WhatsApp COD order</summary><p>Before placing the order, ask which laptop model and case the shopper uses. Share the relevant fit guidance or offer a bag with a verified fit.</p></details>
+            <details><summary>Day one after delivery</summary><p>Test a short compartment guide for eligible Commuter buyers. Measure support load, fit-related returns and customer satisfaction.</p></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="fit" aria-labelledby="fit-heading" hidden>
     <div class="hero">
       <figure class="product">
         <img src="commuter.jpg" width="776" height="850" alt="Concept photograph of a structured sage green commuter backpack" fetchpriority="high">
         <span class="product-label">COMMUTER / 28L</span>
-        <figcaption><span class="variant">Sage Green</span><span>Illustrative product image</span></figcaption>
+        <figcaption><span class="variant">Sage Green mock-up</span><span>Colour reference pending</span></figcaption>
       </figure>
       <div>
         <p class="kicker">Commuter 28L · Current model</p>
@@ -91,6 +158,11 @@
           <span>The current model has a built-in sleeve. Check that you’re using the padded section, then close the bag without forcing the zip.</span>
           <div class="actions"><button type="button" class="btn secondary" id="guide-helped">The guide helped</button></div>
         </div>
+        <div class="callout" id="exchange-offer" hidden>
+          <strong>Would a different colour help?</strong>
+          <span>Register an exchange preference if you’d like another colour. In a live flow, show verified photos and available stock before confirming the swap.</span>
+          <div class="actions"><button type="button" class="btn secondary" id="exchange-preferred">I’d prefer a colour exchange</button></div>
+        </div>
         <p class="error" id="return-error" role="alert" hidden>Select a reason to continue.</p>
         <div class="actions"><button class="btn" id="return-submit">Continue with return</button></div>
         <p class="hint">This request stays in the demo. It does not contact Breltz or schedule a pickup.</p>
@@ -107,7 +179,7 @@
     <div class="page-head">
       <p class="kicker">Growth · Product · Customer Experience</p>
       <h2 id="review-heading" tabindex="-1">Turn a return reason into an action.</h2>
-      <p class="lead">Sample website cohort for Commuter 28L V2. Delivery, return, and source records are synthetic.</p>
+      <p class="lead">Sample website cohort for Commuter 28L V2. Delivery, return, and source records are synthetic. See which actions each reason supports and how refunds can change the ad decision.</p>
     </div>
     <div class="grid">
       <div class="ledger">
@@ -125,12 +197,12 @@
               <tbody id="reason-rows"></tbody>
             </table>
           </div>
-          <p class="hint">Measure a delivery cohort after its return window closes. RTO uses dispatched orders and stays outside this rate.</p>
+          <p class="hint">Reason code shows what happened. CX and Product review the evidence before calling a return avoidable. Measure the cohort after its return window closes. RTO uses dispatched orders and stays outside this rate.</p>
         </div>
       </div>
       <aside class="panel">
         <h3>Incoming customer feedback</h3>
-        <p class="body-muted">Requests enter the queue first. Completed returns enter the cohort rate.</p>
+        <p class="body-muted">Requests and exchange preferences enter the queue first. Completed returns enter the cohort rate.</p>
         <p id="empty-queue" class="empty">No new requests in this session. Try the sample return to see how the queue works.</p>
         <div id="queue" class="record" hidden aria-live="polite">
           <strong>BR-DEMO-1048 · Commuter 28L V2</strong>
@@ -143,6 +215,22 @@
         <p class="hint">A creator code marks a redemption. In the call, Growth estimated that about 40% of Shopify orders had a usable source.</p>
         <div class="actions"><a href="#approach" class="btn secondary">View approach &amp; data request</a></div>
       </aside>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <h3>Which creative still performs after returns?</h3>
+        <p class="body-muted">Synthetic examples from the same 200 delivered orders. Here, creative ID is matched on 80 of 200 deliveries. Exclude unknown sources from creative rankings and report them separately.</p>
+        <div class="overflow"><table class="table money-table">
+          <thead><tr><th scope="col">Source cohort</th><th scope="col">Delivered</th><th scope="col">Returned</th><th scope="col">Ad spend</th><th scope="col">Order value</th><th scope="col">Net sales</th><th scope="col">Gross ROAS</th><th scope="col">Net ROAS</th></tr></thead>
+          <tbody id="creative-rows"></tbody>
+        </table></div>
+        <p class="hint">Gross ROAS is matched order value ÷ matched spend. Net ROAS uses sales after refunds and excluding failed orders, divided by the same spend. Pickup and product costs belong in contribution. Sample Creative A leads on gross ROAS and Creative B leads after reconciliation.</p>
+        <details><summary>How we’d measure this in week one and later</summary>
+          <p class="body-muted">Start by comparing Shopify creator-code redemptions, including cohort size and completed returns. A redemption is a source signal. It does not establish which ad caused a purchase. Compare product, variant, sale period, and first/repeat mix.</p>
+          <p class="body-muted">For creative ROAS, request spend and tagged creative IDs, specify one reporting window, and reconcile actual refunds and failed orders. Show unmatched and ambiguous orders alongside the matched cohort.</p>
+          <p class="body-muted">After Finance validates the cost and return allowance, test <a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/value-optimization-for-profit/overview" target="_blank" rel="noopener noreferrer">Meta profit optimization</a> if eligible. Send an expected purchase-level profit value alongside purchase value in the real-time Purchase event. Keep actual refund reconciliation in Breltz’s reporting and validate the estimate against matured cohorts.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -164,28 +252,49 @@
       </div>
       <div class="panel">
         <h3>Short data request</h3>
-        <p class="body-muted">Read-only exports for the same recent window, long enough for its return window to close. Include orders customers kept as well as returns.</p>
+        <p class="body-muted">Start with read-only exports for the same recent window, long enough for its return window to close. Include kept orders. Add February–April history if available to check the product and creative changes.</p>
         <div class="overflow">
           <table class="table">
             <thead><tr><th scope="col">Source</th><th scope="col">Minimum fields or assets</th><th scope="col">What they answer</th></tr></thead>
             <tbody>
-              <tr><td><strong>Shopify orders</strong></td><td>Order and line IDs, SKU, variant, order date, payment type, net item value, coupon and source fields if captured.</td><td>What was ordered and which orders can be tied to an acquisition source?</td></tr>
+              <tr><td><strong>Shopify orders</strong></td><td>Order and line IDs, SKU, variant, order date, payment type, paid and refunded amounts, coupon, source or creative ID if captured, and a pseudonymous customer key or first/repeat flag.</td><td>What sold, what was refunded, and which orders can be grouped by source or customer type?</td></tr>
               <tr><td><strong>Unicommerce / returns sheet</strong></td><td>Order and line IDs or SKU, delivery date and outcome, return dates and status, reason, QC grade, and batch if tracked.</td><td>What arrived, what came back, and what was its condition?</td></tr>
               <tr><td><strong>Freshdesk / CX</strong></td><td>Order ID where captured, ticket date, and de-identified excerpts for fit, capacity, and colour issues.</td><td>What was the customer actually trying to do?</td></tr>
               <tr><td><strong>Product &amp; Growth</strong></td><td>Current V2 spec and tested device fit, representative creative IDs and active dates, and the current product page and Myntra listing.</td><td>What could a buyer reasonably expect before purchase?</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="hint">Join on order ID and line ID when available. If the same SKU appears on multiple lines, flag ambiguity. Keep unmatched sources and reasons as unknown. Request ad spend, actual logistics and product costs when sizing contribution or evaluating campaign spend.</p>
+        <p class="hint">Join on order ID and line ID when available. Flag ambiguous lines and show match rates. Keep unmatched sources and reasons as unknown. Request daily ad spend by creative, actual fulfilment and reverse costs, SKU cost, and recovery value once Finance is ready to size contribution.</p>
+      </div>
+      <div class="panel">
+        <h3>What we’ll bring back after the first data review</h3>
+        <div class="mini">
+          <div><strong>A reliable baseline</strong><p>Delivered orders, completed returns and RTO in separate cohorts, with denominators, return windows and match rates. Show SKU, channel, variant, COD/prepaid and first/repeat cuts where there is coverage.</p></div>
+          <div><strong>A ranked list of causes</strong><p>Show how often reviewed reasons appear and which patterns remain uncertain. Distinguish verified claim conflicts, possible customer confusion and batch issues that need a physical check.</p></div>
+          <div><strong>A first pilot decision</strong><p>Bring one recommended test, its owner, the comparison groups, success criteria and the data needed to estimate contribution. Agree the next action together at the weekly review.</p></div>
+        </div>
       </div>
       <div class="panel">
         <h3>How we’d judge the pilot</h3>
+        <p class="section-note">Correct factual claims for everyone, then randomly assign eligible website visitors to accurate product pages with or without the richer fit guidance. Use the same reason capture and review in both groups.</p>
         <div class="mini">
-          <div><strong>Fit-related return rate</strong><p>Completed returns with a fit reason per 100 delivered orders in each test group. Check reason coverage alongside it.</p></div>
-          <div><strong>All customer returns</strong><p>Completed customer returns per 100 delivered orders after the applicable return window. Report RTO separately.</p></div>
-          <div><strong>Kept orders and contribution</strong><p>Monitor kept orders per 100 eligible visitors. Add contribution per visitor once acquisition, fulfilment, refunds, and reverse costs can be reconciled.</p></div>
+          <div><strong>Avoidable returns</strong><p>Reviewed avoidable completed returns per 100 eligible delivered orders. Agree the reason coding rules first, and report unknown reasons and all completed returns alongside the result.</p></div>
+          <div><strong>Contribution per placed order</strong><p>Reconciled net sales less net product cost, fulfilment, reverse costs and allocated acquisition spend, divided by eligible placed orders. Align with Finance and report contribution per visitor too.</p></div>
+          <div><strong>Guardrails</strong><p>Check purchase conversion, kept orders per 100 eligible visitors, return completion friction, support load and post-return CSAT. Track RTO separately and report it per dispatched order.</p></div>
         </div>
-        <p class="hint">Check a physical sample by batch if tolerances are suspected. The product redesign, creative change, and spend increase happened close together, so a before-and-after chart alone cannot identify the cause.</p>
+        <div class="pilot-summary">
+          <details><summary>How we’d handle confounding and sample size</summary>
+            <p class="body-muted">For the historical diagnosis, compare within V2, SKU, lot, channel and sale period where sample sizes allow. Overlay launch, copy and spend dates, and check comparable unchanged creatives. Use the March before/after cut as a lead. Check sleeve dimensions physically if lot-level fit issues cluster.</p>
+            <p class="body-muted">Sizing illustration for overall returns: 21.5% to 18% takes about 2,030 delivered orders per arm at 80% power and two-sided 5% significance with equal arms and independent orders. Re-estimate for the actual avoidable-return baseline, visitor assignment, repeat buyers and conversion before launch.</p>
+          </details>
+          <details><summary>Targets and economics</summary>
+            <p class="body-muted">CEO targets are below 12% website returns in two quarters and at least 18% contribution margin. Establish the baseline, use ~18% overall returns as a planning scenario for the first test, then widen the pilot only if outcomes and guardrails improve. The gap to Amazon’s 13–14% also reflects possible differences in the buyer and product mix.</p>
+            <p class="body-muted">Pickup-only scenario: a 1 percentage point improvement per 1,000 deliveries is 10 fewer returns. At ₹140–180 per paid pickup, that’s ₹1,400–1,800 if each avoided return would have needed one pickup. The call also cites QC and repacking and ~12% of returned units going to seconds at ~40% off. Request actual recovery and cost data before estimating margin impact.</p>
+          </details>
+          <details><summary>Trade-offs we’d make</summary>
+            <p class="body-muted">Keep the refund route easy and test an optional exchange. Free prepaid returns coincided with higher conversion, so compare conversion and contribution before changing policy. Operate COD confirmation as a separate RTO test because the ₹49 fee reportedly reduced both RTO and conversion. Resolve known product claims and validate the data before automating media bids.</p>
+          </details>
+        </div>
       </div>
     </div>
   </section>
@@ -195,7 +304,7 @@
 
 <script>
 const get = id => document.getElementById(id);
-const screens = new Set(["fit", "return", "review", "approach"]);
+const screens = new Set(["case", "fit", "return", "review", "approach"]);
 const deliveredOrders = 200;
 const reasons = {
   physical: { label: "Physical laptop fit", count: 16, action: "Product checks device fit and Growth aligns claim" },
@@ -205,15 +314,21 @@ const reasons = {
   other: { label: "Other or unknown", count: 10, action: "CX reviews notes and captures missing reasons" }
 };
 const checks = {
-  mac: { title: "Outside the official fit limit", body: "The current model is rated up to 15.6 inches. Ops reported that a 16-inch MacBook fits tightly and strains the zip. Consider a bag with a verified fit for your model.", warn: true },
+  mac: { title: "Snug fit in the call, outside the official limit", body: "Ops reported that the 16-inch MacBook went in tightly and strained the zip. The official V2 limit is 15.6 inches. Confirm your device dimensions and case before buying.", warn: true },
   smaller: { title: "Within the stated screen-size limit", body: "Check your laptop’s width, depth and thickness, including its case. This prototype has no verified sleeve dimensions for individual models.", warn: false },
   other: { title: "Check exact dimensions", body: "Confirm your model and case dimensions with support before ordering. Screen size alone cannot establish fit.", warn: false }
 };
+const creativeCohorts = [
+  { label: "Demo creative A", delivered: 40, returned: 12, spend: 20000, orderValue: 100000, netSales: 68000 },
+  { label: "Demo creative B", delivered: 40, returned: 6, spend: 20000, orderValue: 80000, netSales: 72000 },
+  { label: "Unknown source", delivered: 120, returned: 26 }
+];
+const rupees = new Intl.NumberFormat("en-IN", {style: "currency", currency: "INR", maximumFractionDigits: 0});
 let feedback = null;
 
 function route(focusHeading) {
   const requested = location.hash.slice(1);
-  const current = screens.has(requested) ? requested : "fit";
+  const current = screens.has(requested) ? requested : "case";
   for (const id of screens) {
     const panel = get(id);
     panel.hidden = id !== current;
@@ -250,6 +365,27 @@ function renderReview() {
   get("delivered-metric").textContent = deliveredOrders;
   get("returned-metric").textContent = completed;
   get("rate-metric").textContent = (completed / deliveredOrders * 100).toFixed(1) + "%";
+  const creativeRows = creativeCohorts.map(cohort => {
+    const hasSpend = typeof cohort.spend === "number";
+    const values = [
+      cohort.label,
+      cohort.delivered,
+      cohort.returned + Number(!hasSpend && Boolean(completedReason)),
+      hasSpend ? rupees.format(cohort.spend) : "—",
+      hasSpend ? rupees.format(cohort.orderValue) : "—",
+      hasSpend ? rupees.format(cohort.netSales) : "—",
+      hasSpend ? (cohort.orderValue / cohort.spend).toFixed(1) + "×" : "—",
+      hasSpend ? (cohort.netSales / cohort.spend).toFixed(1) + "×" : "—"
+    ];
+    const row = document.createElement("tr");
+    for (const value of values) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.append(cell);
+    }
+    return row;
+  });
+  get("creative-rows").replaceChildren(...creativeRows);
   get("empty-queue").hidden = Boolean(feedback);
   get("queue").hidden = !feedback;
   get("complete-return").hidden = feedback?.status !== "Requested";
@@ -263,6 +399,23 @@ function selectedReason() {
   return new FormData(get("return-form")).get("reason");
 }
 
+get("claim-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const overstated = get("claim-copy").value === "old";
+  const approved = get("claim-product").checked;
+  const result = get("claim-result");
+  result.hidden = false;
+  result.classList.toggle("warn", overstated || !approved);
+  if (overstated) {
+    result.textContent = "Hold this ad. 16 inches exceeds the official V2 limit of 15.6 inches. Correct the copy and check the footage against the spec.";
+  } else if (!approved) {
+    result.textContent = "Awaiting Product sign-off. Verify the product version and the device shown in the creative.";
+  } else {
+    result.textContent = "Ready for Growth review. The copy matches the official limit and Product has checked this version in the demo.";
+  }
+});
+get("claim-form").addEventListener("change", () => { get("claim-result").hidden = true; });
+
 get("fit-form").addEventListener("submit", event => {
   event.preventDefault();
   const match = checks[get("device").value];
@@ -275,7 +428,9 @@ get("fit-form").addEventListener("submit", event => {
 get("device").addEventListener("change", () => { get("fit-result").hidden = true; });
 
 get("return-form").addEventListener("change", () => {
-  get("compartment-guide").hidden = selectedReason() !== "compartment";
+  const reason = selectedReason();
+  get("compartment-guide").hidden = reason !== "compartment";
+  get("exchange-offer").hidden = reason !== "color";
   get("return-error").hidden = true;
 });
 
@@ -293,6 +448,7 @@ get("return-form").addEventListener("submit", event => {
   get("return-submit").disabled = true;
   get("return-reasons").disabled = true;
   get("guide-helped").disabled = true;
+  get("exchange-preferred").disabled = true;
   renderReview();
 });
 
@@ -301,6 +457,14 @@ get("guide-helped").addEventListener("click", () => {
   feedback = { reason: "compartment", status: "Guide helped" };
   get("return-outcome-heading").textContent = "Guide feedback recorded";
   get("return-outcome").textContent = "The team sees that the guide helped. You can still continue with a return.";
+  renderReview();
+});
+
+get("exchange-preferred").addEventListener("click", () => {
+  if (selectedReason() !== "color") return;
+  feedback = { reason: "color", status: "Exchange preferred" };
+  get("return-outcome-heading").textContent = "Exchange preference recorded";
+  get("return-outcome").textContent = "The team sees that you’d consider a swap. You can still continue with a return.";
   renderReview();
 });
 
@@ -316,19 +480,23 @@ get("complete-return").addEventListener("click", () => {
 
 get("reset").addEventListener("click", () => {
   feedback = null;
+  get("claim-form").reset();
+  get("claim-result").hidden = true;
   get("fit-form").reset();
   get("return-form").reset();
   get("fit-result").hidden = true;
   get("compartment-guide").hidden = true;
+  get("exchange-offer").hidden = true;
   get("return-error").hidden = true;
   get("return-submit").disabled = false;
   get("return-reasons").disabled = false;
   get("guide-helped").disabled = false;
+  get("exchange-preferred").disabled = false;
   get("return-outcome-heading").textContent = "What Breltz sees";
   get("return-outcome").textContent = "Your specific reason will appear in Team review, tied to this sample order.";
   renderReview();
-  if (location.hash === "#fit" || !location.hash) route(true);
-  else location.hash = "fit";
+  if (location.hash === "#case" || !location.hash) route(true);
+  else location.hash = "case";
 });
 window.addEventListener("hashchange", () => route(true));
 route(false);

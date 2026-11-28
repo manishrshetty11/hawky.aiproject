@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Breltz discovery follow-up: what to verify, a short data request, and the first decision on website returns.">
+  <meta name="description" content="Breltz returns follow-up: what data to send, how we link it, and which change to try first.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light">
   <title>Breltz · Returns discovery follow-up</title>
@@ -112,10 +112,45 @@
       .hero .intro { font-size: 15px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    .hero-links { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; margin-top:18px; }
+    .hero-links .btn { margin-top:0; }
+    .hero-links > a:not(.btn) { color:#edf5e9; font-size:13px; font-weight:700; }
+    .hero-source { color:#e6eee2; font-size:10px; display:block; margin-top:9px; }
+    .inline-time { display:inline; margin-left:5px; }
+    .arrows { list-style:none; padding:0; display:grid; gap:7px; margin:8px 0 0; }
+    .arrows li { color:var(--muted); position:relative; padding-left:21px; font-size:14px; }
+    .arrows li::before { content:"→"; color:var(--forest); position:absolute; left:0; font-weight:750; }
+    .arrows li strong { color:var(--ink); }
+    .fold { margin-top:11px; }
+    .join-flow { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap:10px; align-items:stretch; }
+    .join-card { padding:14px; }
+    .join-card p { color:var(--muted); font-size:13px; }
+    .join-arrow { display:grid; place-items:center; color:var(--forest); font-size:19px; font-weight:750; }
+    .channel-grid .big { font-size:25px; font-weight:750; color:var(--forest); line-height:1.2; }
+    .report { margin-top:13px; }
+    .report-row { display:grid; grid-template-columns:160px 1fr; gap:13px; padding:13px 16px; }
+    .report-row + .report-row { border-top:1px solid var(--border); }
+    .report-row > strong { font-size:14px; }
+    .report-row p { color:var(--muted); font-size:14px; }
+    .filters { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+    .filters label, .order-pick { font-size:13px; font-weight:750; }
+    .filters select, .order-pick select { margin-top:4px; }
+    .order-pick { display:block; max-width:320px; margin-top:13px; }
+    .guard { padding:10px 12px; background:var(--mint); border-radius:8px; font-size:13px; }
+    .table-wrap { overflow-x:auto; }
+    .results { width:100%; border-collapse:collapse; text-align:left; font-size:13px; margin-top:10px; }
+    .results caption { text-align:left; color:var(--muted); font-size:12px; }
+    .results th,.results td { padding:7px 7px 7px 0; border-bottom:1px solid var(--border); vertical-align:top; }
+    .results th { color:var(--forest); }
+    @media(max-width:580px) {
+      .join-flow, .report-row { grid-template-columns:1fr; gap:4px; }
+      .join-arrow { transform:rotate(90deg); line-height:1; }
+    }
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to brief</a>
+  <a class="skip" href="#main">Skip to the plan</a>
   <header class="mast">
     <div class="wrap">
       <a class="brand" href="#case"><span aria-hidden="true">B</span>breltz.</a>
@@ -123,190 +158,280 @@
     </div>
   </header>
   <main id="main" class="wrap" tabindex="-1">
-    <section class="hero" id="case" aria-labelledby="brief-title">
+    <section id="case" class="hero" aria-labelledby="brief-title">
       <div>
-        <p class="eyebrow">First-week proposal</p>
-        <h1 id="brief-title">A plan to diagnose website returns.</h1>
-        <p class="intro">Start with the Commuter 28L. Verify what buyers were shown, connect their orders to what happened after delivery, and bring back one change worth testing.</p>
-        <a class="btn" href="#data">See the data we need <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow">Where we’d start</p>
+        <h1 id="brief-title">Find out why bags come back.</h1>
+        <p class="intro">Start with the Commuter 28L on the website. Check what buyers saw, match each purchase to what happened next, then choose the first change worth trying.</p>
+        <div class="hero-links"><a class="btn" href="#data">See what we need <span aria-hidden="true">↓</span></a><a href="#numbers">Try the sample analysis <span aria-hidden="true">→</span></a></div>
       </div>
-      <aside aria-label="Reported figures and CEO goals">
+      <aside aria-label="Reported figures and goals">
         <dl>
-          <div><dt>Website customer returns</dt><dd>~21–22%</dd></div>
-          <div><dt>Two-quarter website goal</dt><dd>Below 12%</dd></div>
-          <div><dt>Contribution margin</dt><dd>~9% → ≥18% goal</dd></div>
+          <div><dt>Website returns after delivery</dt><dd>~21–22%</dd></div>
+          <div><dt>Website goal in two quarters</dt><dd>Below 12%</dd></div>
+          <div><dt>Contribution margin</dt><dd>~9% → at least 18%</dd></div>
         </dl>
+        <span class="hero-source">Discovery call · 01:39, 02:56, 15:19</span>
       </aside>
     </section>
 
-    <section class="block" aria-labelledby="signals-title">
+    <section id="approach" class="block" aria-labelledby="approach-title">
       <div class="section-head">
-        <p class="eyebrow">What we know</p>
-        <h2 id="signals-title">Start with the strongest evidence.</h2>
-      </div>
-      <div class="finding-list">
-        <article class="panel finding">
-          <h3>A verified claim conflict</h3>
-          <p>The Commuter carousel says 16 inches. Ops says V2 officially supports up to 15.6 inches. The reported 16-inch MacBook fit tightly and strained the zip.</p>
-          <span class="time">Discovery call · 09:53–10:40</span>
-        </article>
-        <article class="panel finding">
-          <h3>Other causes to check</h3>
-          <p>CX flagged colour differences, possible old Myntra photos and sale orders in two colours. Most returned Commuters were graded A, which tells us condition. Sleeve tolerance by lot is still open.</p>
-          <span class="time">06:37–06:56, 11:06–12:54</span>
-        </article>
-        <article class="panel finding">
-          <h3>Two different return outcomes</h3>
-          <p>The ~30% headline includes RTO. Use completed customer returns per delivered order and RTO per dispatched order, with payment type visible.</p>
-          <span class="time">02:07–03:05</span>
-        </article>
-      </div>
-    </section>
-
-    <section class="block" id="approach" aria-labelledby="approach-title">
-      <div class="section-head">
-        <p class="eyebrow">What we’ll do</p>
-        <h2 id="approach-title">A decision at each step.</h2>
+        <h2 id="approach-title">Where we’d start and why</h2>
+        <p class="intro">The website makes up about 55% of revenue, and the Commuter makes up about 30% of website revenue. Start where the team can fix the page and see enough orders to learn. <span class="time inline-time">01:19, 04:44</span></p>
       </div>
       <div class="panel plan">
         <article class="plan-step">
-          <span class="timing">Before the exports</span>
-          <div><h3>Correct what we can verify.</h3><p>Product confirms the V2 fit spec. Growth fixes the claim in the creative itself and checks which laptop appears in the video. The marketplace owner checks the live Myntra title and images against V2.</p></div>
+          <span class="timing">Before the files arrive</span>
+          <div><h3>Fix what we can verify</h3>
+            <ul class="arrows" role="list">
+              <li>The carousel says <strong>16 inches</strong>. The current bag is rated for <strong>15.6 inches</strong>. Product and Growth should correct the ad itself and check which laptop was in the creator’s video.</li>
+              <li>Ask the marketplace team to check the live Myntra listing. Support saw old photos showing the previous laptop sleeve.</li>
+            </ul><span class="time">09:53–10:50 · 12:41–13:04</span>
+          </div>
         </article>
         <article class="plan-step">
-          <span class="timing">Once data arrives</span>
-          <div><h3>Find out why returns recur.</h3><p>Trace a kept order and a returned order to validate the join, then size the cohort. Have CX review a sample with the same reason categories. Compare fit, colour, and packing issues within the same model and period. Check lots if fit issues cluster, and report source and reason coverage.</p></div>
+          <span class="timing">When the files arrive</span>
+          <div><h3>Find out how big each problem is</h3>
+            <ul class="arrows" role="list">
+              <li>Start with all orders, including those customers kept. Match orders, deliveries, returns and support notes, then check a few by hand.</li>
+              <li>Split by <strong>channel → category → model and colour</strong>. Show both the number sent back and the rate. Black has the most returns, but Ops suspects Sage and Dusty Rose have higher rates.</li>
+              <li>Review the customer’s words. More than half choose a vague dropdown reason. Separate a laptop that cannot fit from a pocket the customer missed, a packing problem, or colour that looks different.</li>
+            </ul><span class="time">05:14–06:04 · 14:09 · 15:57</span>
+          </div>
         </article>
         <article class="plan-step">
-          <span class="timing">At the first readout</span>
-          <div><h3>Pick one change to test.</h3><p>If fit issues dominate the reviewed returns, test richer device and packing guidance on an already accurate product page. If colour or a listing issue explains more, prioritise that correction and track the affected variants.</p></div>
+          <span class="timing">At the first review</span>
+          <div><h3>Bring back one change to try</h3>
+            <ul class="arrows" role="list">
+              <li>If fit leads, show device and packing guidance before buyers order. If colour leads, fix the images buyers actually see. If a batch stands out, measure bags from that batch first.</li>
+              <li>Count parcels sent back before delivery on their own. Compare cash on delivery with prepaid. The ₹49 cash-on-delivery fee reduced both failed deliveries and conversion, so check whether a delivery fix keeps enough sales.</li>
+            </ul><span class="time">02:25–02:52 · 13:33–13:57</span>
+          </div>
         </article>
       </div>
-    </section>
-
-    <section class="block" id="data" aria-labelledby="data-title">
-      <div class="section-head">
-        <p class="eyebrow">What we need from Breltz</p>
-        <h2 id="data-title">The short data request.</h2>
-        <p class="intro">Send existing exports for the same recent order window, including kept orders. Include outcomes through the export date and tell us when the return window closes.</p>
-      </div>
-      <div class="panel request">
-        <div class="request-row"><strong>Shopify order items</strong><p>Order ID, line ID if available, SKU and colour, order date, payment type, amount paid and refunded, discount code or UTM if captured.</p></div>
-        <div class="request-row"><strong>Unicommerce + returns sheet</strong><p>Order ID and line ID or SKU, dispatch and delivery status and dates, return request and completion dates, reason, QC grade, and lot if tracked.</p></div>
-        <div class="request-row"><strong>Customer context</strong><p>A small set of anonymised Freshdesk notes on fit or colour, with order IDs if available. Include the current Commuter spec, carousel and product page. A link or screenshot of the live Myntra listing is enough.</p></div>
-        <div class="request-meta">CSV exports are fine. Use your existing secure sharing channel and omit customer names, contact details and addresses.</div>
-      </div>
-      <div class="actions">
-        <button class="btn" id="copy-data" type="button">Copy request checklist</button>
-        <span class="status" id="copy-status" role="status"></span>
-      </div>
-      <textarea class="fallback-copy" id="copy-fallback" aria-label="Request checklist to copy" rows="7" readonly hidden></textarea>
-    </section>
-
-    <section class="block" id="readout" aria-labelledby="readout-title">
-      <div class="section-head">
-        <p class="eyebrow">What we’ll bring back</p>
-        <h2 id="readout-title">One baseline. One ranked cause list. One pilot.</h2>
-      </div>
-      <div class="panel readout">
-        <h3>Use the first review to decide where to act.</h3>
-        <p>Show counts and rates for delivered orders and RTO, the share we could link, and the top return reasons with their evidence. Bring an owner and a test for the first fix. Keep the &lt;12% website return and ≥18% margin goals as business targets while we size what each fix can contribute.</p>
-      </div>
-      <details>
-        <summary>How we’ll measure the pilot</summary>
-        <p>Use eligible Commuter cohorts after the return window closes. If testing fit guidance, randomise visitors between two accurate product pages and apply the same return reason capture in both groups. Compare reviewed avoidable returns and all completed returns per delivered order, and check conversion, kept orders per visitor and support load. Review unknown reasons explicitly.</p>
-        <p>Creator-code redemptions can give a first descriptive cut. To compare return-adjusted ROAS by creative or size contribution, add matched ad spend and actual product, fulfilment and reverse costs after the baseline is reliable. Creator codes and UTMs describe observed sources.</p>
+      <details class="fold">
+        <summary>Other clues worth checking</summary>
+        <ul class="arrows" role="list">
+          <li><strong>Several things changed close together.</strong> The slimmer bag launched in February, the ad wording changed in March, and ads scaled in April. Production also partly moved to Ludhiana. About 75–80% of returned Commuters were unused and ready to resell. A batch with slightly different pocket sizes is still possible. <span class="time">04:11–04:44 · 06:37–06:56 · 10:22</span></li>
+          <li><strong>Watch sale orders with two colours.</strong> Check orders with two colours of the same bag where one came back. Free prepaid returns started around Diwali, when the CEO said conversion rose about 18%. Compare sale and regular weeks before changing the policy. <span class="time">11:43–12:24</span></li>
+          <li><strong>Look at what Amazon shows.</strong> It has a photo with a person for scale, customer photos, and around 2,400 Commuter reviews. The website puts dimensions in a specs tab and has a PDF size guide. The channel gap gives us something to test. Buyers and products sold can also differ. <span class="time">13:06–13:33</span></li>
+        </ul>
       </details>
     </section>
 
-    <section class="block" id="example" aria-labelledby="example-title">
-      <span class="legacy" id="fit"></span><span class="legacy" id="return"></span><span class="legacy" id="review"></span>
+    <section id="data" class="block" aria-labelledby="data-title">
       <div class="section-head">
-        <p class="eyebrow">Prototype example</p>
-        <h2 id="example-title">What would we do with one return?</h2>
+        <h2 id="data-title">The short data request</h2>
+        <p class="intro">Start with six recent weeks of website orders old enough for the return window to have closed. Send all orders placed in those weeks, with delivery and refund updates through the export date.</p>
       </div>
-      <details id="example-panel">
-        <summary>Try a sample Commuter order</summary>
-        <p>Sample order BR-DEMO-1048 · Commuter 28L V2 · Delivered. The customer’s decision and order are illustrative.</p>
-        <div class="example-grid">
-          <div>
-            <label for="reason">What did the customer report?</label>
-            <select id="reason">
-              <option value="fit">Laptop went in, but the zip strained</option>
-              <option value="compartment">Couldn’t find the laptop compartment</option>
-              <option value="colour">Sage looked different in person</option>
-            </select>
-          </div>
-          <div class="example-result" role="status" aria-live="polite" aria-atomic="true">
-            <strong>What we’d check</strong>
-            <p id="example-check">Confirm the device and case dimensions, V2 spec and the claim the buyer saw. Measure the sleeve if similar complaints cluster by lot.</p>
-            <strong>Proposed action and owner</strong>
-            <p id="example-action">Product verifies the fit. Growth corrects any claim above the verified limit. CX records the specific reason.</p>
-          </div>
+      <div class="panel request">
+        <div class="request-row"><strong>Shopify order items</strong><p>Order ID, item ID, product code, category, bag version if recorded, colour, quantity, order date, payment type, amount paid and refunded. Include discount codes and ad tags if captured, and a masked customer ID or first/repeat flag if available.</p></div>
+        <div class="request-row"><strong>Delivery and returns</strong><p>Unicommerce and the warehouse returns sheet. Order ID, item ID or product code, dispatch and delivery dates and results, return ID, return status and dates, quantity returned, reason, warehouse grade and batch if tracked. Use Shiprocket where final delivery status is missing.</p></div>
+        <div class="request-row"><strong>Support and product files</strong><p>A small set of anonymised Freshdesk notes on fit, packing or colour, with order IDs where available. Share the current bag measurements, the relevant ad versions, and the website and Myntra listings.</p></div>
+        <div class="request-meta">CSV files are fine. Confirm how long buyers have to return a bag. Share the files securely and leave out customer names, contact details and addresses.</div>
+      </div>
+      <div class="actions"><button class="btn" id="copy-data" type="button">Copy the data request</button><span id="copy-status" class="status" role="status"></span></div>
+      <textarea id="copy-fallback" class="fallback-copy" aria-label="Data request to copy" rows="7" readonly hidden></textarea>
+      <details class="fold"><summary>What we’d ask for once the first numbers are ready</summary><p>Amazon and Myntra sales and returns reports for the same products, plus daily ad spend, refunds and direct costs when we work out which ads or products make money. Keep marketplace reason codes and report dates visible.</p></details>
+    </section>
+
+    <section id="join" class="block" aria-labelledby="join-title">
+      <div class="section-head">
+        <h2 id="join-title">How the files connect</h2>
+        <p class="intro">Keep every purchase in the Shopify file. Match delivery by <strong>order ID</strong>. Match a returned bag by <strong>order ID + item ID</strong> when an order has more than one item. Link support notes by order ID where available.</p>
+      </div>
+      <div class="join-flow" aria-label="One sample order across three sources">
+        <article class="panel join-card"><strong>Shopify</strong><p>BR-1048 · One Sage bag bought.</p></article>
+        <span class="join-arrow" aria-hidden="true">→</span>
+        <article class="panel join-card"><strong>Delivery and returns</strong><p>BR-1048 · Delivered, then returned.</p></article>
+        <span class="join-arrow" aria-hidden="true">→</span>
+        <article class="panel join-card"><strong>Support</strong><p>BR-1048 · The zip strained with the laptop in.</p></article>
+      </div>
+      <p class="time">Made-up example.</p>
+      <ul class="arrows" role="list">
+        <li><strong>Count the outcome once.</strong> A request, pickup and completed return can be three updates for the same return. Count the completed one. A buyer who returns one of two bags contributes one returned order and one returned bag.</li>
+        <li><strong>Check what didn’t match.</strong> Verify cross-system order IDs, compare total refunds and count missing links. In an order with multiple lines of the same product, leave the item unknown until we can confirm it. An unknown reason still counts as a return.</li>
+      </ul>
+    </section>
+
+    <section id="numbers" class="block" aria-labelledby="numbers-title">
+      <div class="section-head">
+        <h2 id="numbers-title">The numbers we’d review together</h2>
+        <p class="intro">Start with the channel, then look at bag category, model and colour. Show counts alongside rates, and give open returns time to finish before comparing.</p>
+      </div>
+      <div class="finding-list channel-grid" aria-label="Reported customer return rates by channel">
+        <article class="panel finding"><h3>Website</h3><p class="big">~21–22%</p><p>Start here. Break it down by bag and colour.</p></article>
+        <article class="panel finding"><h3>Myntra</h3><p class="big">~31%</p><p>Check current listing and which bags sold.</p></article>
+        <article class="panel finding"><h3>Amazon</h3><p class="big">~13–14%</p><p>Compare the same bag and time window.</p></article>
+      </div>
+      <p class="time">Channel estimates from Ops · 02:56. Category and colour rates need the files.</p>
+      <div class="panel report">
+        <div class="report-row"><strong>Where bags come back</strong><p>Delivered orders with a completed return ÷ all delivered orders. For model and colour, use returned bags ÷ delivered bags. Compare first-time and repeat buyers within the same bag group if the buyer history is available.</p></div>
+        <div class="report-row"><strong>Where delivery breaks</strong><p>Orders sent back without delivery ÷ orders sent out. Break out cash on delivery and prepaid. Ops estimates 17–18% RTO among cash-on-delivery orders. About 35% of website orders use cash on delivery.</p></div>
+        <div class="report-row"><strong>Which sales stayed</strong><p>Use actual sales after refunds. Growth reported about 5× for Riya’s ad, but Meta sees the purchase before a return. Only ~40% of Shopify orders had a usable source. Start with creator-code redemptions, leave the rest unknown, and show match rates. A code tells us what was used at checkout.</p></div>
+        <div class="report-row"><strong>What returns cost</strong><p>Pickup is ₹140–180 per return order. Ops also reported 8–10 days in reverse transit and ~12% of returned units unable to sell as new. Add actual pickup, product, delivery and recovery costs before estimating what changes contribute to profit.</p></div>
+      </div>
+      <details class="fold" id="example-panel">
+        <summary>Try the sample channel and category view</summary>
+        <p class="intro">Made-up orders. Pick a channel and category to see how the review would work. One Website order has two colours, and one comes back.</p>
+        <div class="filters">
+          <label>Channel<select id="demo-channel"><option>Website</option><option>Amazon</option><option>Myntra</option></select></label>
+          <label>Category<select id="demo-category"><option value="">All categories</option><option>Commuter</option><option>Travel</option><option>School</option></select></label>
         </div>
+        <p class="guard" id="demo-summary" role="status"></p>
+        <div class="table-wrap">
+          <table class="results">
+            <caption>Completed customer returns by bag, after delivery</caption>
+            <thead><tr><th scope="col">Bag / colour</th><th scope="col">Delivered</th><th scope="col">Returned</th><th scope="col">Rate</th></tr></thead>
+            <tbody id="demo-rows"></tbody>
+          </table>
+        </div>
+        <label class="order-pick">Follow a sample order<select id="demo-order"><option value="BR-1048">BR-1048 · fit complaint</option><option value="BR-1050">BR-1050 · never delivered</option><option value="BR-1051">BR-1051 · two colours</option></select></label>
+        <p id="demo-detail" class="guard" role="status"></p>
+      </details>
+    </section>
+
+    <section id="readout" class="block" aria-labelledby="readout-title">
+      <span class="legacy" id="fit"></span><span class="legacy" id="return"></span><span class="legacy" id="review"></span><span class="legacy" id="example"></span>
+      <div class="section-head"><h2 id="readout-title">What we’ll bring back</h2></div>
+      <div class="panel readout">
+        <ul class="arrows" role="list">
+          <li><strong>A fair starting point.</strong> How many orders shipped, how many arrived, and how many came back. Show the share linked and how many reasons are unknown.</li>
+          <li><strong>The biggest problems we can show.</strong> Say which channel, category and bag is affected, how often, and what evidence points to the cause.</li>
+          <li><strong>One change, one owner, one way to tell if it helps.</strong> If better fit guidance is the choice, show it to half of eligible website visitors. Both groups see accurate claims. Give them the same time to return, then check returns and kept orders per 100 visitors, plus purchase conversion. Widen the change if the improvement holds and customers still buy and keep their bags.</li>
+        </ul>
+      </div>
+      <details class="fold">
+        <summary>What we borrowed from other teams</summary>
+        <ul class="arrows" role="list">
+          <li><strong>Amazon</strong> shows sellers which products need attention and their top return reasons. Use the same product-level view with counts and rates. <a href="https://sellercentral.amazon.com/seller-forums/discussions/t/39415e92-d2ee-4ca9-8784-fa0a91edca75">Amazon’s seller update</a></li>
+          <li><strong>ASOS</strong> uses return feedback to improve how fit and products are shown online. Use Breltz’s support notes to choose what to change on the page or in the ad. <a href="https://www.asosplc.com/media/qwoj4jso/fy24_results_statement_041124_-_final-1.pdf">ASOS FY24 results</a></li>
+          <li><strong>Microsoft</strong> checks the data, the result it wants, and what could get worse in the same experiment. Check order match rates, returns, and whether customers still buy and keep their bags. <a href="https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/">Microsoft Research</a></li>
+        </ul>
       </details>
     </section>
   </main>
-  <footer class="foot">
-    <div class="wrap">Fictional client case study. Reported figures come from the discovery call. The sample order is synthetic.</div>
-  </footer>
+  <footer class="foot"><div class="wrap">Fictional client case study. The business figures come from the call. The order examples are made up.</div></footer>
   <script>
-    const cases = {
-      fit: {
-        check: "Confirm the device and case dimensions, V2 spec and the claim the buyer saw. Measure the sleeve if similar complaints cluster by lot.",
-        action: "Product verifies the fit. Growth corrects any claim above the verified limit. CX records the specific reason."
-      },
-      compartment: {
-        check: "Confirm which compartment was tried and whether the device fits the built-in padded sleeve without forcing it.",
-        action: "CX offers a short compartment guide and keeps the return option available. Track whether the guide helped."
-      },
-      colour: {
-        check: "Compare the exact colourway and creative the shopper saw with a neutral-light reference for the shipped variant.",
-        action: "Growth corrects any misleading imagery. CX offers a colour swap if the buyer wants one."
-      }
-    };
     const dataSection = document.getElementById("data");
     const requestLines = Array.from(dataSection.querySelectorAll(".request-row"), (row, i) => {
-      const label = row.querySelector("strong").textContent;
-      const fields = row.querySelector("p").textContent;
-      return `${i + 1}. ${label}: ${fields}`;
+      return (i + 1) + ". " + row.querySelector("strong").textContent + ": " + row.querySelector("p").textContent;
     });
-    const request = [
-      "Breltz first-week data request",
-      "",
-      dataSection.querySelector(".intro").textContent,
-      "",
-      ...requestLines,
-      "",
-      dataSection.querySelector(".request-meta").textContent
-    ].join("\n");
-
-    const reason = document.getElementById("reason");
-    reason.addEventListener("change", () => {
-      const example = cases[reason.value];
-      document.getElementById("example-check").textContent = example.check;
-      document.getElementById("example-action").textContent = example.action;
-    });
-
+    const request = ["Breltz data request", "", dataSection.querySelector(".intro").textContent, "", ...requestLines, "", dataSection.querySelector(".request-meta").textContent].join("\n");
     const copyStatus = document.getElementById("copy-status");
     const fallback = document.getElementById("copy-fallback");
+
     document.getElementById("copy-data").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(request);
-        copyStatus.textContent = "Checklist copied.";
+        copyStatus.textContent = "Data request copied.";
         fallback.hidden = true;
       } catch {
         fallback.value = request;
         fallback.hidden = false;
         fallback.focus();
         fallback.select();
-        copyStatus.textContent = "Checklist selected. Use Copy to take it.";
+        copyStatus.textContent = "Data request selected. Use Copy to take it.";
       }
     });
 
+    const shipments = new Map([
+      ["BR-1048", "delivered"], ["BR-1049", "delivered"], ["BR-1050", "rto"],
+      ["BR-1051", "delivered"], ["BR-1052", "delivered"], ["BR-1053", "delivered"],
+      ["AM-201", "delivered"], ["AM-202", "delivered"], ["MY-301", "delivered"]
+    ]);
+    const lines = [
+      { order: "BR-1048", item: "1", channel: "Website", category: "Commuter", name: "Commuter 28L / Sage" },
+      { order: "BR-1049", item: "1", channel: "Website", category: "Commuter", name: "Commuter 28L / Black" },
+      { order: "BR-1050", item: "1", channel: "Website", category: "Commuter", name: "Commuter 28L / Black" },
+      { order: "BR-1051", item: "1", channel: "Website", category: "Commuter", name: "Commuter 28L / Black" },
+      { order: "BR-1051", item: "2", channel: "Website", category: "Commuter", name: "Commuter 28L / Sage" },
+      { order: "BR-1052", item: "1", channel: "Website", category: "Travel", name: "Voyager 40L" },
+      { order: "BR-1053", item: "1", channel: "Website", category: "School", name: "School bag" },
+      { order: "AM-201", item: "1", channel: "Amazon", category: "Commuter", name: "Commuter 28L / Sage" },
+      { order: "AM-202", item: "1", channel: "Amazon", category: "School", name: "School bag" },
+      { order: "MY-301", item: "1", channel: "Myntra", category: "Commuter", name: "Commuter 28L / Sage" }
+    ];
+    const returnUpdates = [
+      { order: "BR-1048", item: "1", status: "Requested" },
+      { order: "BR-1048", item: "1", status: "Picked up" },
+      { order: "BR-1048", item: "1", status: "Completed" },
+      { order: "BR-1051", item: "2", status: "Completed" },
+      { order: "MY-301", item: "1", status: "Completed" }
+    ];
+    const support = new Map([
+      ["BR-1048", "Zip strained with the laptop inside. Check the laptop size and the ad the buyer saw."],
+      ["BR-1051", "Buyer kept Black and sent Sage back. Review this with orders where people picked two colours."]
+    ]);
+    const key = ({order, item}) => order + "/" + item;
+    const returnedItems = new Set(returnUpdates.filter(row => row.status === "Completed").map(key));
+    const statusOf = line => shipments.get(line.order);
+    const isReturned = line => returnedItems.has(key(line));
+    const channel = document.getElementById("demo-channel");
+    const category = document.getElementById("demo-category");
+    const orderChoice = document.getElementById("demo-order");
+
+    function renderSplit() {
+      const selected = lines.filter(line => line.channel === channel.value && (!category.value || line.category === category.value));
+      const delivered = selected.filter(line => statusOf(line) === "delivered");
+      const uniqueOrders = rows => new Set(rows.map(line => line.order)).size;
+      const returnedOrders = uniqueOrders(delivered.filter(isReturned));
+      const deliveredOrders = uniqueOrders(delivered);
+      const rtoOrders = uniqueOrders(selected.filter(line => statusOf(line) === "rto"));
+      const sentOrders = uniqueOrders(selected);
+      document.getElementById("demo-summary").textContent = sentOrders
+        ? returnedOrders + " of " + deliveredOrders + " delivered orders had a completed return. " + rtoOrders + " of " + sentOrders + " orders sent out came back before delivery."
+        : "There are no sample orders in this group.";
+
+      const byBag = new Map();
+      for (const line of delivered) {
+        const count = byBag.get(line.name) || { delivered: 0, returned: 0 };
+        count.delivered += 1;
+        count.returned += Number(isReturned(line));
+        byBag.set(line.name, count);
+      }
+      const rows = Array.from(byBag, ([name, count]) => {
+        const row = document.createElement("tr");
+        for (const value of [name, count.delivered, count.returned, (count.returned / count.delivered * 100).toFixed(0) + "%"]) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        }
+        return row;
+      });
+      if (!rows.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 4;
+        cell.textContent = "No delivered bags in this sample group.";
+        row.append(cell);
+        rows.push(row);
+      }
+      document.getElementById("demo-rows").replaceChildren(...rows);
+    }
+
+    function traceOrder() {
+      const id = orderChoice.value;
+      const items = lines.filter(line => line.order === id);
+      const completed = items.filter(isReturned);
+      const itemNames = items.map(line => line.name).join(" + ");
+      const outcome = shipments.get(id) === "rto"
+        ? "Sent back before delivery. Counts only in the delivery failure rate."
+        : "Delivered. " + completed.length + " of " + items.length + " bags returned. " + (support.get(id) || "No sample note.");
+      document.getElementById("demo-detail").textContent = id + " → " + itemNames + " → " + outcome;
+    }
+
+    channel.addEventListener("change", renderSplit);
+    category.addEventListener("change", renderSplit);
+    orderChoice.addEventListener("change", traceOrder);
+    renderSplit();
+    traceOrder();
+
     function openLinkedExample() {
-      if (["#fit", "#return", "#review"].includes(location.hash)) {
+      if (["#fit", "#return", "#review", "#example"].includes(location.hash)) {
         document.getElementById("example-panel").open = true;
+        document.getElementById("numbers").scrollIntoView();
       }
     }
     window.addEventListener("hashchange", openLinkedExample);
